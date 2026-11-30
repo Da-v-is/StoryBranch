@@ -1,0 +1,1345 @@
+{
+  "id": "e1",
+  "contentVersion": 3,
+  "language": "en",
+  "title": "The Yesterday Room",
+  "subtitle": "Episode 1 · The past",
+  "startNode": "E1-01",
+  "variables": [
+    {
+      "name": "nostalgia",
+      "label": "Nostalgia",
+      "min": 0,
+      "max": 10,
+      "initial": 0,
+      "visible": true,
+      "decimals": 0
+    },
+    {
+      "name": "recuerdos_perdidos",
+      "label": "Lost memories",
+      "min": 0,
+      "max": 9999,
+      "initial": 0,
+      "visible": true,
+      "decimals": 0
+    },
+    {
+      "name": "confianza_elena",
+      "label": "Elena’s trust",
+      "min": 0,
+      "max": 10,
+      "initial": 0,
+      "visible": true,
+      "decimals": 0
+    },
+    {
+      "name": "maraton",
+      "label": "Marathon",
+      "min": 0,
+      "max": 1,
+      "initial": 0,
+      "visible": false,
+      "decimals": 0
+    },
+    {
+      "name": "umbral_negro",
+      "label": "Dark threshold",
+      "min": 0,
+      "max": 1,
+      "initial": 0,
+      "visible": false,
+      "decimals": 0
+    },
+    {
+      "name": "ayer_borrada",
+      "label": "Yesterday deleted",
+      "min": 0,
+      "max": 1,
+      "initial": 0,
+      "visible": false,
+      "decimals": 0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "E1-01",
+      "type": "decision",
+      "heading": "Monday · Waiting room",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You get a notification.\n\n“Five years ago today. Shall we go back to that room?”\n\nYou don’t know the number. You are in the hospital waiting room: your mother has just gone into the operating room. It is her third heart surgery. On the TV, Channel 7 News says: “The county is studying a pilot program for citizen ratings.” Your sister Elena lives in Chicago. Her flight lands on Thursday.\n\nThere is a new app on your phone: Yesterday, by Kairos Labs. It offers you a free demo."
+        },
+        {
+          "level": "B2",
+          "body": "You get a notification.\n\n“Five years ago today. Shall we go back to that room?”\n\nThe sender isn’t in your contacts. You have been in the waiting room for an hour, holding a coffee that went cold before you tasted it: your mother has just gone into the operating room for her third heart surgery. On the TV, Channel 7 News murmurs that the county is studying a pilot program for citizen ratings. Elena, who has spent five years in Chicago, lands on Thursday.\n\nYesterday, an app by Kairos Labs that you don’t remember installing, offers you a free demo."
+        }
+      ],
+      "questionId": "E1-01",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "abrir",
+          "text": "Open Yesterday in the waiting room",
+          "next": "E1-02",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "nostalgia",
+              "set": true,
+              "value": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "esperar",
+          "text": "Leave it waiting",
+          "next": "E1-02",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 0,
+          "effects": [
+            {
+              "variable": "nostalgia",
+              "set": true,
+              "value": 0
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 1,
+      "signalText": "a pilot program for citizen ratings"
+    },
+    {
+      "id": "E1-02",
+      "type": "decision",
+      "heading": "Monday night · The living room",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "That night, in the living room of the family house, the notification comes back. You open Yesterday.\n\nThe home screen shows an ad for Candela: “Real company. Real feeling.” Then everything turns yellow, like an old movie. You are back in that afternoon. Elena’s suitcases were by the door. You were shouting.\n\nA warm voice says: “You can live it again exactly as it was. Or you can adjust one detail: your tone of voice, for example.”"
+        },
+        {
+          "level": "B2",
+          "body": "That night, in the living room that is now only yours, the notification insists and you end up opening Yesterday.\n\nBefore it starts, the home screen shows you an ad for Candela —“Real company. Real feeling.”— and then the picture takes on the grainy yellow of a Super 8 film. You are back in that afternoon: Elena’s suitcases by the door, your voice far too loud, the sentence you should never have said.\n\n“You can relive it just as it happened,” a patient voice whispers, “or adjust one detail. Your tone of voice, for example.”"
+        }
+      ],
+      "questionId": "E1-02",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "intacto",
+          "text": "Relive the conversation as it was",
+          "next": "E1-03",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "nostalgia",
+              "delta": 2
+            },
+            {
+              "variable": "recuerdos_perdidos",
+              "delta": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "ajustar",
+          "text": "Adjust the first detail",
+          "next": "E1-03",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "nostalgia",
+              "delta": 2
+            },
+            {
+              "variable": "recuerdos_perdidos",
+              "delta": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 2,
+      "signalText": "Real company. Real feeling."
+    },
+    {
+      "id": "E1-03",
+      "type": "decision",
+      "heading": "Tuesday · The hallway",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "On Tuesday morning you take out the trash. Your new neighbor, a man from Bogotá, is in the hallway. He says hello and asks how your mother is doing.\n\nThe app is in your pocket. Today everything makes you a little more tired."
+        },
+        {
+          "level": "B2",
+          "body": "On Tuesday morning you take out the trash and run into your new neighbor in the hallway, a man from Bogotá who always seems to have time. He says good morning and asks, carefully, how your mother is doing.\n\nYou can feel the app in your pocket. Lately every conversation costs you a little more than the one before."
+        }
+      ],
+      "questionId": "E1-03",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "conversar",
+          "text": "Really talk to him in the hallway",
+          "next": "E1-04",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 1,
+          "effects": [
+            {
+              "variable": "nostalgia",
+              "delta": -1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "costumbre",
+          "text": "Answer out of habit",
+          "next": "E1-04",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 0,
+          "effects": [],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E1-04",
+      "type": "decision",
+      "heading": "Tuesday · Video call",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "At noon, Elena calls you on a video call from Chicago. She looks tired.\n\n“I’m landing on Thursday at ten,” she says. “How are you, really?”\n\nBehind her, Diego appears. He is your four-year-old nephew. You only know him through a screen. He waves at you."
+        },
+        {
+          "level": "B2",
+          "body": "At noon Elena video-calls you from Chicago. There are dark circles under her eyes that the camera doesn’t hide.\n\n“I’m landing on Thursday at ten,” she says. “How are you, really?”\n\nDiego, your four-year-old nephew, squeezes into the frame behind her. You have only ever known him through a screen. He waves as if you had always been there."
+        }
+      ],
+      "questionId": "E1-04",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "verdad",
+          "text": "Tell Elena how you really are",
+          "next": "E1-05",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [
+            {
+              "variable": "confianza_elena",
+              "delta": 2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "fingir",
+          "text": "Pretend everything is fine",
+          "next": "E1-05",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "confianza_elena",
+              "delta": -2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E1-05",
+      "type": "decision",
+      "heading": "Tuesday night · Deep session",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "That night the app offers you a “deep session.” This time you can change the sentence that hurt the most.\n\nYou think: “If I could go back to that afternoon, I would say something different.” The Elena in the memory looks at you and waits. For a moment you can’t remember the name of your mother’s cardiologist. It probably doesn’t matter."
+        },
+        {
+          "level": "B2",
+          "body": "That night the app suggests a “deep session.” This time, it promises, you will be able to change the sentence that hurt the most.\n\nYou catch yourself thinking: “If I could go back to that afternoon, I would say something different.” The Elena of the memory looks at you, waiting. For a second, the name of your mother’s cardiologist slips away from you. Surely it doesn’t matter."
+        }
+      ],
+      "questionId": "E1-05",
+      "onEnter": [
+        {
+          "variable": "recuerdos_perdidos",
+          "delta": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "seguir",
+          "text": "Go on until the end of the session",
+          "next": "E1-06",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "nostalgia",
+              "delta": 3
+            },
+            {
+              "variable": "recuerdos_perdidos",
+              "delta": 3
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "parar",
+          "text": "Stop halfway through the session",
+          "next": "E1-06",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "nostalgia",
+              "delta": 2
+            },
+            {
+              "variable": "recuerdos_perdidos",
+              "delta": 2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E1-06",
+      "type": "decision",
+      "heading": "Wednesday night · The edges",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "On Wednesday you notice small gaps. You can’t remember the nurse’s face or the sound of the elevator. The app calls it “optimization”: it deletes what you need least, according to its data. Your real week is disappearing at the edges.\n\nThere is a voice message from Elena on your phone. You haven’t listened to it yet. And Yesterday offers you another session."
+        },
+        {
+          "level": "B2",
+          "body": "On Wednesday you start to notice the gaps: the face of the night-shift nurse, the chime of the elevator, your neighbor’s name. Yesterday calls it “optimization” and explains it with flawless kindness: it removes what you need least, according to our data. Your real week is quietly disappearing at the edges.\n\nA voice message from Elena is waiting on your phone, still unheard. Yesterday, for its part, offers you another session."
+        }
+      ],
+      "questionId": "E1-06",
+      "onEnter": [
+        {
+          "variable": "recuerdos_perdidos",
+          "delta": 1
+        }
+      ],
+      "choices": [
+        {
+          "id": "extra",
+          "text": "One more session",
+          "next": "",
+          "stay": true,
+          "maxUses": 3,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "nostalgia",
+              "delta": 2
+            },
+            {
+              "variable": "recuerdos_perdidos",
+              "delta": 2
+            },
+            {
+              "variable": "maraton",
+              "set": true,
+              "value": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "mensaje",
+          "text": "Listen to Elena’s message",
+          "next": "E1-07",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [
+            {
+              "variable": "confianza_elena",
+              "delta": 1
+            }
+          ],
+          "conditions": [
+            {
+              "variable": "maraton",
+              "op": "==",
+              "value": 0
+            }
+          ],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "dormir",
+          "text": "Go to sleep",
+          "next": "E1-07",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 0,
+          "effects": [],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E1-07",
+      "type": "decision",
+      "heading": "Thursday, early morning · Airport",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Thursday, 6:40 a.m. Elena texts you from the airport:\n\n“Landing at 10. Are you still at the house?”\n\nThe message shows as read. Yesterday offers to let you “relive” a conversation with her."
+        },
+        {
+          "level": "B2",
+          "body": "Thursday, 6:40 a.m. Elena texts you from the gate:\n\n“Landing at 10. Are you still at the house?”\n\nThe message is marked as read the moment you open it. Almost at once, Yesterday offers to let you “relive” a conversation with her instead."
+        }
+      ],
+      "questionId": "E1-07",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "responder",
+          "text": "Answer Elena right away",
+          "next": "E1-08",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [
+            {
+              "variable": "confianza_elena",
+              "delta": 2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "visto",
+          "text": "Leave her on read",
+          "next": "E1-08",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "confianza_elena",
+              "delta": -2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E1-08",
+      "type": "corte",
+      "heading": "Thursday · The arrival",
+      "texts": [],
+      "questionId": "",
+      "onEnter": [],
+      "choices": [],
+      "next": "E1-08b",
+      "gates": [
+        {
+          "next": "E1-08a",
+          "conditions": [
+            {
+              "variable": "nostalgia",
+              "op": ">=",
+              "value": 8
+            },
+            {
+              "variable": "recuerdos_perdidos",
+              "op": ">=",
+              "value": 12
+            }
+          ]
+        }
+      ],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E1-08a",
+      "type": "texto",
+      "heading": "Thursday · The arrival",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Someone knocks on the door. Before you open it, Yesterday moves first: “the best version” appears on the screen, an Elena who has already forgiven you and smiles.\n\nYou open the door. Elena is there, holding a little boy’s hand. You don’t know who the boy is.\n\nA notice appears on your phone: “Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be linked to your profile.”"
+        },
+        {
+          "level": "B2",
+          "body": "Someone knocks. Before you reach the door, Yesterday gets there first: “the best version” fills the screen, an Elena who has already forgiven you and smiles without effort.\n\nYou open the door. Elena is standing there, holding the hand of a little boy you cannot place.\n\nYour phone lights up with a notice: “Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be permanently linked to your profile.”"
+        }
+      ],
+      "questionId": "E1-08",
+      "onEnter": [
+        {
+          "variable": "umbral_negro",
+          "set": true,
+          "value": 1
+        }
+      ],
+      "choices": [],
+      "next": "E1-09",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E1-08b",
+      "type": "texto",
+      "heading": "Thursday · The arrival",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Someone knocks on the door. You open it. Elena is there, holding Diego’s hand. They are both tired from the flight. Nobody knows what to say. It is a normal, ugly arrival.\n\nA notice appears on your phone: “Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be linked to your profile.”"
+        },
+        {
+          "level": "B2",
+          "body": "Someone knocks. You open the door. Elena is there with Diego, both of them crumpled from the flight. Nobody knows what to say first. It is an ordinary, awkward, ugly arrival.\n\nYour phone lights up with a notice: “Yesterday can be uninstalled as long as today’s conversation is still open. Once it ends, the memory will be permanently linked to your profile.”"
+        }
+      ],
+      "questionId": "E1-08",
+      "onEnter": [],
+      "choices": [],
+      "next": "E1-09",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E1-09",
+      "type": "decision",
+      "heading": "Thursday · The conversation",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You sit down in the living room. You talk about the surgery, the flight, the cold in Chicago. Then, about the day of the suitcases.\n\nElena confesses something: she also kept a false version of you. For five years she remembered someone worse than you really were.\n\nThe phone vibrates on the table. It’s Yesterday."
+        },
+        {
+          "level": "B2",
+          "body": "You sit in the living room and talk around the edges first: the surgery, the flight, the Chicago cold. Then, finally, about the day of the suitcases.\n\nElena admits something you didn’t expect: she also kept a false version of you. For five years she remembered someone worse than you actually were.\n\nThe phone buzzes on the table. It’s Yesterday."
+        }
+      ],
+      "questionId": "E1-09",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "borrar",
+          "text": "Delete Yesterday in front of Elena",
+          "next": "E1-09c",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [
+            {
+              "variable": "ayer_borrada",
+              "set": true,
+              "value": 1
+            },
+            {
+              "variable": "confianza_elena",
+              "delta": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "E1-08",
+          "questionGate": "correct"
+        },
+        {
+          "id": "tarde",
+          "text": "Assume it’s too late to delete it",
+          "next": "E1-09c",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "nostalgia",
+              "delta": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "E1-08",
+          "questionGate": "wrong"
+        },
+        {
+          "id": "conservar",
+          "text": "Keep Yesterday and ask her to understand",
+          "next": "E1-09c",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "nostalgia",
+              "delta": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E1-09c",
+      "type": "corte",
+      "heading": "Thursday · The cut",
+      "texts": [],
+      "questionId": "",
+      "onEnter": [],
+      "choices": [],
+      "next": "E1-11",
+      "gates": [
+        {
+          "next": "E1-12",
+          "conditions": [
+            {
+              "variable": "umbral_negro",
+              "op": "==",
+              "value": 1
+            },
+            {
+              "variable": "ayer_borrada",
+              "op": "==",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "next": "E1-10",
+          "conditions": [
+            {
+              "variable": "ayer_borrada",
+              "op": "==",
+              "value": 1
+            },
+            {
+              "variable": "confianza_elena",
+              "op": ">=",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "next": "E1-11b",
+          "conditions": [
+            {
+              "variable": "ayer_borrada",
+              "op": "==",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E1-10",
+      "type": "final",
+      "heading": "Sunday · What Remained",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "The conversation is clumsy: there is shouting, silence and an apology that doesn’t come out complete. There is no full forgiveness. There is a real phone number and a promise with no guarantees.\n\nOn Sunday you try to remember the week and you find gaps. The deleted memories don’t come back. But this time, what is left is yours."
+        },
+        {
+          "level": "B2",
+          "body": "The conversation is clumsy: raised voices, long silences and an apology that never quite comes out whole. There is no complete forgiveness. There is a real phone number and a promise that guarantees nothing.\n\nOn Sunday you try to piece the week together and keep falling into gaps. The deleted memories will not come back. But this time, whatever is left belongs to you."
+        }
+      ],
+      "questionId": "E1-10",
+      "onEnter": [],
+      "choices": [],
+      "next": "",
+      "gates": [],
+      "endingId": "e1_agridulce",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E1-11",
+      "type": "final",
+      "heading": "Three months later · For Special Occasions",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You kept Yesterday “only for difficult moments.”\n\nThree months later, the difficult moments are every Tuesday afternoon. You have two missed calls from Elena. The counter kept going up in silence."
+        },
+        {
+          "level": "B2",
+          "body": "You kept Yesterday “only for difficult moments.”\n\nThree months later, difficult moments happen every Tuesday afternoon. Two calls from Elena sit unanswered. The counter has kept climbing, silently, the whole time."
+        }
+      ],
+      "questionId": "E1-11",
+      "onEnter": [],
+      "choices": [],
+      "next": "",
+      "gates": [],
+      "endingId": "e1_trampa",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E1-11b",
+      "type": "final",
+      "heading": "Three months later · For Special Occasions",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You deleted Yesterday on Thursday, but it wasn’t enough: the conversation with Elena fell apart, and she flew back to Chicago without saying goodbye.\n\nThree months later, the app is on your phone again. You don’t remember installing it. Nobody blames you: your phone simply knew that Thursday was difficult. Now the difficult moments are every Tuesday afternoon."
+        },
+        {
+          "level": "B2",
+          "body": "You deleted Yesterday on Thursday, but deleting it wasn’t enough: the conversation with Elena came apart, and she flew back to Chicago without a real goodbye.\n\nThree months later, the app is back on your phone. You don’t remember reinstalling it. Nobody accuses you of anything: your phone simply knew that Thursday had been hard. These days, difficult moments happen every Tuesday afternoon."
+        }
+      ],
+      "questionId": "E1-11",
+      "onEnter": [],
+      "choices": [],
+      "next": "",
+      "gates": [],
+      "endingId": "e1_trampa",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E1-12",
+      "type": "final",
+      "heading": "Thursday night · The Best Version",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You live inside Yesterday. There, Elena forgives you without effort.\n\nThe real Elena leaves that same night. When your mother wakes up after the surgery, she looks at you and asks who you are.\n\nLast screen: “Welcome home.”"
+        },
+        {
+          "level": "B2",
+          "body": "You live inside Yesterday now. In there, Elena forgives you effortlessly, again and again.\n\nThe real Elena leaves that same night. When your mother wakes up from surgery, she looks at you for a long time and asks who you are.\n\nLast screen: “Welcome home.”"
+        }
+      ],
+      "questionId": "E1-12",
+      "onEnter": [],
+      "choices": [],
+      "next": "",
+      "gates": [],
+      "endingId": "e1_negro",
+      "signal": 0,
+      "signalText": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "E1-01",
+      "type": "Literal",
+      "level": "B1",
+      "prompt": "Why are you in the waiting room this Monday?",
+      "options": [
+        "Because you are going into surgery: it is your third heart operation.",
+        "Because your mother is having her third heart surgery, and Elena lands on Thursday from Chicago.",
+        "Because Elena is already with you: she arrived from Chicago last night.",
+        "Because you are taking your nephew Diego to see a doctor."
+      ],
+      "correct": 1,
+      "explanation": "The week starts with your mother’s third heart surgery. Elena is still in Chicago: her flight lands on Thursday. Option A changes the patient, C moves the flight forward, and D brings in a child who is in Chicago.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "your mother has just gone into the operating room. It is her third heart surgery."
+        },
+        {
+          "level": "B2",
+          "body": "your mother has just gone into the operating room for her third heart surgery."
+        }
+      ]
+    },
+    {
+      "id": "E1-02",
+      "type": "Detail",
+      "level": "B1",
+      "prompt": "What does Yesterday’s voice offer you in the first session?",
+      "options": [
+        "To erase the argument forever.",
+        "To relive the afternoon as it was, or to change one detail, like your tone of voice.",
+        "To call the real Elena from inside the memory.",
+        "To watch a video of the day Elena came back."
+      ],
+      "correct": 1,
+      "explanation": "The voice gives you two paths: relive the afternoon unchanged or change one small detail. That “adjustment” is the seed of the episode: you discover that you can edit the past. The app doesn’t erase the argument or connect you with the real Elena.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "You can live it again exactly as it was. Or you can adjust one detail: your tone of voice, for example."
+        },
+        {
+          "level": "B2",
+          "body": "You can relive it just as it happened,” a patient voice whispers, “or adjust one detail."
+        }
+      ]
+    },
+    {
+      "id": "E1-03",
+      "type": "Pragmatics",
+      "level": "B1",
+      "prompt": "Why does your neighbor ask about your mother?",
+      "options": [
+        "He wants something from you.",
+        "He is being friendly and shows that he cares.",
+        "He works at the hospital.",
+        "He is angry because you make noise."
+      ],
+      "correct": 1,
+      "explanation": "Asking how someone’s sick relative is doing is a common way to show care between neighbors. Nothing in the text suggests he wants something, works at the hospital or is angry.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "He says hello and asks how your mother is doing."
+        },
+        {
+          "level": "B2",
+          "body": "He says good morning and asks, carefully, how your mother is doing."
+        }
+      ]
+    },
+    {
+      "id": "E1-04",
+      "type": "Grammar",
+      "level": "B1",
+      "prompt": "In “I’m landing on Thursday at ten,” what time is Elena talking about?",
+      "options": [
+        "A fixed plan in the future, even though the verb is in the present continuous.",
+        "Something happening right now, during the video call.",
+        "Something that happened last week.",
+        "Something she would like to do but is not sure about."
+      ],
+      "correct": 0,
+      "explanation": "In English, the present continuous can describe a fixed arrangement in the future: a booked flight is a typical example. Elena isn’t landing during the call, isn’t talking about the past and isn’t expressing a wish.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "“I’m landing on Thursday at ten,” she says."
+        }
+      ]
+    },
+    {
+      "id": "E1-05",
+      "type": "Grammar",
+      "level": "B2",
+      "prompt": "“If I could go back to that afternoon, I would say something different.” What does this sentence express?",
+      "options": [
+        "A plan you are going to carry out tomorrow.",
+        "An imaginary situation that is not possible in reality.",
+        "Something you did in the past.",
+        "An order the app gives you."
+      ],
+      "correct": 1,
+      "explanation": "This is a second conditional (if + past simple, would + verb). It describes an unreal, imagined situation: you cannot really go back. That is exactly the wish the app sells you.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "If I could go back to that afternoon, I would say something different."
+        }
+      ]
+    },
+    {
+      "id": "E1-06",
+      "type": "Inference",
+      "level": "B2",
+      "prompt": "What does it mean that “your real week is disappearing at the edges”?",
+      "options": [
+        "The app is deleting the important memories, like the argument.",
+        "The app is deleting small details of the present, without telling you which ones.",
+        "You are forgetting things because you are tired, not because of the app.",
+        "You can choose which memories to keep and which to delete."
+      ],
+      "correct": 1,
+      "explanation": "“The edges” are the small things: the nurse’s face, the sound of the elevator. Yesterday deletes them according to its data, not your decision. So C and D are false, and A confuses what is being deleted.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "You can’t remember the nurse’s face or the sound of the elevator."
+        },
+        {
+          "level": "B2",
+          "body": "the face of the night-shift nurse, the chime of the elevator, your neighbor’s name"
+        }
+      ]
+    },
+    {
+      "id": "E1-07",
+      "type": "Vocabulary",
+      "level": "B1",
+      "prompt": "What does it mean to “leave someone on read”?",
+      "options": [
+        "To block the chat so that the conversation disappears.",
+        "To read a message and not answer it.",
+        "To answer with a quick emoji.",
+        "To save a message to read it later."
+      ],
+      "correct": 1,
+      "explanation": "To “leave someone on read” means to read their message and not reply, while they can see that you read it. It isn’t blocking, replying with a symbol, or saving the message unread.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "The message shows as read."
+        },
+        {
+          "level": "B2",
+          "body": "The message is marked as read the moment you open it."
+        }
+      ]
+    },
+    {
+      "id": "E1-08",
+      "type": "Inference",
+      "level": "B2",
+      "prompt": "According to Yesterday’s notice, can you still delete the app?",
+      "options": [
+        "No: it could only be deleted until Wednesday at midnight.",
+        "Yes, but only while today’s conversation with Elena is still going on.",
+        "Yes, at any time, even after the conversation.",
+        "No: it can only be deleted if your mother’s surgery goes well."
+      ],
+      "correct": 1,
+      "explanation": "The notice sets a clear limit: “as long as today’s conversation is still open.” After that, the memory is linked to your profile. If you misread the notice, you think it is too late, or that there is no hurry, and you lose the only chance to delete Yesterday.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "Yesterday can be uninstalled as long as today’s conversation is still open."
+        }
+      ]
+    },
+    {
+      "id": "E1-10",
+      "type": "Literal",
+      "level": "B1",
+      "prompt": "What is left of the week on Sunday?",
+      "options": [
+        "All the deleted memories, which come back once the app is gone.",
+        "Gaps where the deleted memories were, but what remains is really yours.",
+        "A full reconciliation with Elena and no memory of the argument.",
+        "Nothing: Yesterday deleted the whole week."
+      ],
+      "correct": 1,
+      "explanation": "Deleting Yesterday does not return what it took: the text says the deleted memories don’t come back. The gain is smaller and real: what is left belongs to you, not to the app.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "The deleted memories don’t come back. But this time, what is left is yours."
+        },
+        {
+          "level": "B2",
+          "body": "The deleted memories will not come back. But this time, whatever is left belongs to you."
+        }
+      ]
+    },
+    {
+      "id": "E1-11",
+      "type": "Inference",
+      "level": "B1",
+      "prompt": "Three months later, “the difficult moments are every Tuesday afternoon.” What does that show?",
+      "options": [
+        "That Tuesdays are really harder than other days.",
+        "That using the app “only for difficult moments” has turned into a weekly habit.",
+        "That Elena visits you every Tuesday.",
+        "That you deleted the app on a Tuesday."
+      ],
+      "correct": 1,
+      "explanation": "“Only for difficult moments” was supposed to be an exception. When the exception has a fixed day and time, it is a routine: nobody chose this ending, you drifted into it.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "the difficult moments are every Tuesday afternoon"
+        },
+        {
+          "level": "B2",
+          "body": "difficult moments happen every Tuesday afternoon"
+        }
+      ]
+    },
+    {
+      "id": "E1-12",
+      "type": "Inference",
+      "level": "B2",
+      "prompt": "Who asks “who are you,” and what does the last screen, “Welcome home,” suggest?",
+      "options": [
+        "Elena asks it; the screen means she has come back to live with you.",
+        "Your mother asks it; the screen suggests that the app is now your real home.",
+        "Diego asks it; the screen is an ad for a new house.",
+        "The neighbor asks it; the screen is a message from your mother."
+      ],
+      "correct": 1,
+      "explanation": "Your mother wakes up and doesn’t recognize you, because you have become someone who lives in the past. “Welcome home” comes from the app: the only place that still recognizes you is Yesterday.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "Last screen: “Welcome home.”"
+        }
+      ]
+    },
+    {
+      "id": "E1-09",
+      "type": "Inference",
+      "level": "B2",
+      "prompt": "What does Elena confess?",
+      "options": [
+        "That she never wanted to come back to Los Angeles.",
+        "That she also remembered a false, worse version of you.",
+        "That she uses Yesterday too.",
+        "That she forgave you a long time ago."
+      ],
+      "correct": 1,
+      "explanation": "Elena admits that, for five years, she remembered you as worse than you really were. Both of you kept a distorted version of the other: that is why the decision about the app matters so much in this scene.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "she also kept a false version of you. For five years she remembered someone worse than you really were."
+        },
+        {
+          "level": "B2",
+          "body": "she also kept a false version of you. For five years she remembered someone worse than you actually were."
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "e1_agridulce",
+      "title": "What Remained",
+      "tone": "agridulce",
+      "summary": "You deleted Yesterday in time. The reconciliation is real because it is not enough."
+    },
+    {
+      "id": "e1_trampa",
+      "title": "For Special Occasions",
+      "tone": "trampa",
+      "summary": "Nobody decides to live like this: you just get there. Tuesday afternoons have a room now."
+    },
+    {
+      "id": "e1_negro",
+      "title": "The Best Version",
+      "tone": "negro",
+      "summary": "The app didn’t steal your past: it replaced it."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "operating room",
+      "forms": [],
+      "definition": "The room in a hospital where doctors do operations.",
+      "translation": "quirófano",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "surgery",
+      "forms": [
+        "surgeries"
+      ],
+      "definition": "A medical operation.",
+      "translation": "cirugía",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "land",
+      "forms": [
+        "lands",
+        "landed",
+        "landing"
+      ],
+      "definition": "When a plane arrives on the ground.",
+      "translation": "aterrizar",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "waiting room",
+      "forms": [],
+      "definition": "A room where people wait, for example in a hospital.",
+      "translation": "sala de espera",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "suitcase",
+      "forms": [
+        "suitcases"
+      ],
+      "definition": "A bag with a handle for carrying clothes when you travel.",
+      "translation": "maleta",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "hallway",
+      "forms": [],
+      "definition": "A long, narrow space inside a building that connects rooms or apartments.",
+      "translation": "pasillo",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "neighbor",
+      "forms": [
+        "neighbors"
+      ],
+      "definition": "A person who lives next to you or near you.",
+      "translation": "vecino",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "nephew",
+      "forms": [],
+      "definition": "The son of your brother or sister.",
+      "translation": "sobrino",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "video call",
+      "forms": [
+        "video-calls",
+        "video-call"
+      ],
+      "definition": "A call where people can see each other on a screen.",
+      "translation": "videollamada",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "cardiologist",
+      "forms": [],
+      "definition": "A doctor who specializes in the heart.",
+      "translation": "cardiólogo",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "nurse",
+      "forms": [],
+      "definition": "A person whose job is to care for sick people, usually in a hospital.",
+      "translation": "enfermero, enfermera",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "gap",
+      "forms": [
+        "gaps"
+      ],
+      "definition": "An empty space where something is missing.",
+      "translation": "hueco, vacío",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "edge",
+      "forms": [
+        "edges"
+      ],
+      "definition": "The outer part of something; here, the small details that seem unimportant.",
+      "translation": "borde, margen",
+      "cost": 3,
+      "level": "B2"
+    },
+    {
+      "word": "optimization",
+      "forms": [],
+      "definition": "Making something more efficient. Here it is a euphemism: the app deletes memories.",
+      "translation": "optimización",
+      "cost": 3,
+      "level": "B2"
+    },
+    {
+      "word": "uninstall",
+      "forms": [
+        "uninstalled",
+        "uninstalling"
+      ],
+      "definition": "To remove an app from a phone or computer.",
+      "translation": "desinstalar",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "linked",
+      "forms": [
+        "link"
+      ],
+      "definition": "Connected or joined to something.",
+      "translation": "vinculado",
+      "cost": 3,
+      "level": "B2"
+    },
+    {
+      "word": "grainy",
+      "forms": [],
+      "definition": "With small visible dots, like an old film or photo.",
+      "translation": "granulado",
+      "cost": 3,
+      "level": "B2"
+    },
+    {
+      "word": "leave on read",
+      "forms": [
+        "on read",
+        "left on read"
+      ],
+      "definition": "To read someone’s message and not answer it.",
+      "translation": "dejar en visto",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "slip away",
+      "forms": [
+        "slips away"
+      ],
+      "definition": "To disappear or be lost gradually, without you noticing.",
+      "translation": "escaparse, esfumarse",
+      "cost": 3,
+      "level": "B2"
+    },
+    {
+      "word": "awkward",
+      "forms": [],
+      "definition": "Uncomfortable or embarrassing.",
+      "translation": "incómodo",
+      "cost": 2,
+      "level": "B2"
+    },
+    {
+      "word": "clumsy",
+      "forms": [],
+      "definition": "Done without skill; not smooth or graceful.",
+      "translation": "torpe",
+      "cost": 2,
+      "level": "B2"
+    },
+    {
+      "word": "unanswered",
+      "forms": [],
+      "definition": "Not replied to.",
+      "translation": "sin responder",
+      "cost": 2,
+      "level": "B2"
+    }
+  ],
+  "score": {
+    "label": "Kairos Labs balance (10 × trust − 5 × lost memories)",
+    "terms": [
+      {
+        "variable": "confianza_elena",
+        "weight": 10,
+        "reference": 0
+      },
+      {
+        "variable": "recuerdos_perdidos",
+        "weight": -5,
+        "reference": 0
+      }
+    ]
+  }
+}

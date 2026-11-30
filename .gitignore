@@ -1,0 +1,5 @@
+# Duplicado de diseno-narrativo/
+VIDEOJUEGOS-*.zip
+# Volcados de Unity/Mono
+*.mem.*.blob
+.vscode/

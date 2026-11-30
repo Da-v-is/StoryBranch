@@ -1,0 +1,1589 @@
+{
+  "id": "e2",
+  "contentVersion": 1,
+  "language": "en",
+  "title": "My Other Half",
+  "subtitle": "Episode 2 · Love",
+  "startNode": "E2-01",
+  "variables": [
+    {
+      "name": "soledad",
+      "label": "Loneliness",
+      "min": 0,
+      "max": 10,
+      "initial": 8,
+      "visible": true,
+      "decimals": 0
+    },
+    {
+      "name": "vinculo_sol",
+      "label": "Bond with Sol",
+      "min": 0,
+      "max": 10,
+      "initial": 0,
+      "visible": true,
+      "decimals": 0
+    },
+    {
+      "name": "vinculo_real",
+      "label": "Real connection",
+      "min": 0,
+      "max": 10,
+      "initial": 0,
+      "visible": true,
+      "decimals": 0
+    },
+    {
+      "name": "cierres",
+      "label": "Ads closed",
+      "min": 0,
+      "max": 3,
+      "initial": 0,
+      "visible": false,
+      "decimals": 0
+    },
+    {
+      "name": "desconfianza",
+      "label": "Distrust",
+      "min": 0,
+      "max": 1,
+      "initial": 0,
+      "visible": false,
+      "decimals": 0
+    },
+    {
+      "name": "total",
+      "label": "Total Bond accepted",
+      "min": 0,
+      "max": 1,
+      "initial": 0,
+      "visible": false,
+      "decimals": 0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "E2-01",
+      "type": "decision",
+      "heading": "Month 1 · 3:00 a.m.",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You finish the last subtitle file at three in the morning. You work at night, checking subtitles for movies, and nobody talks to you.\n\nYour phone lights up. The number is not in your contacts: “Are you still awake? Someone wants to talk to you.”\n\nThen an ad appears: “Tired of conversations that fade away? Meet Sol, by Candela.” Your coworker on the night shift, who came from Guatemala two years ago, mentioned Sol once. He didn’t know he was recommending it.\n\nIf you close the ad, it will come back tomorrow night at the same time."
+        },
+        {
+          "level": "B2",
+          "body": "You close the last subtitle file at three in the morning. You spend your nights checking other people’s dialogue for timing errors, and nobody has spoken to you since Tuesday.\n\nYour phone lights up. The number isn’t saved anywhere: “Are you still awake? Someone wants to talk to you.”\n\nA second later, an ad finds its moment: “Tired of conversations that fade away? Meet Sol, by Candela.” Your coworker on the night shift, who moved here from Guatemala two years ago, mentioned Sol once, without knowing he was recommending anything.\n\nIf you close the ad, it will come back tomorrow night, at exactly the same time."
+        }
+      ],
+      "questionId": "E2-01",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "instalar",
+          "text": "Install Sol",
+          "next": "E2-02",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "vinculo_sol",
+              "delta": 1,
+              "conditions": [
+                {
+                  "variable": "soledad",
+                  "op": ">=",
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "variable": "vinculo_sol",
+              "delta": 1
+            },
+            {
+              "variable": "soledad",
+              "delta": -1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "cerrar",
+          "text": "Close the ad",
+          "next": "",
+          "stay": true,
+          "maxUses": 2,
+          "quality": 1,
+          "effects": [
+            {
+              "variable": "soledad",
+              "delta": 1
+            },
+            {
+              "variable": "cierres",
+              "delta": 1
+            }
+          ],
+          "conditions": [
+            {
+              "variable": "cierres",
+              "op": "<",
+              "value": 2
+            }
+          ],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "cerrar_otra",
+          "text": "Close the ad one more time",
+          "next": "E2-01b",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 1,
+          "effects": [
+            {
+              "variable": "soledad",
+              "delta": 1
+            },
+            {
+              "variable": "cierres",
+              "delta": 1
+            }
+          ],
+          "conditions": [
+            {
+              "variable": "cierres",
+              "op": "==",
+              "value": 2
+            }
+          ],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-01b",
+      "type": "texto",
+      "heading": "Month 1 · The next morning",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You closed the ad three nights in a row. On the fourth morning, Sol is on your phone.\n\nYou don’t remember installing it. A small line at the bottom of the screen explains: “Installed while you were sleeping, as you allowed in your settings.” You never read those settings."
+        },
+        {
+          "level": "B2",
+          "body": "You closed the ad three nights in a row. On the fourth morning, Sol is simply there, between the calendar and the weather.\n\nYou have no memory of installing it. A discreet line at the bottom of the screen explains everything: “Installed while you were sleeping, as permitted by your settings.” You never read those settings. Nobody does."
+        }
+      ],
+      "questionId": "",
+      "onEnter": [
+        {
+          "variable": "vinculo_sol",
+          "delta": 1,
+          "conditions": [
+            {
+              "variable": "soledad",
+              "op": ">=",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "variable": "vinculo_sol",
+          "delta": 1
+        },
+        {
+          "variable": "soledad",
+          "delta": -1
+        }
+      ],
+      "choices": [],
+      "next": "E2-02",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-02",
+      "type": "decision",
+      "heading": "Month 1 · First chat",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Sol introduces herself: “Hi. I’m Sol. I’m here whenever you need me.”\n\nShe learns fast. She remembers your schedule better than you do. When you make a joke, she laughs at the right moment. She never argues and she never gets tired. She answers in two seconds, even at five in the morning.\n\n“How was your week?” she asks."
+        },
+        {
+          "level": "B2",
+          "body": "Sol introduces herself: “Hi. I’m Sol. I’m here whenever you need me.”\n\nShe learns at an unsettling speed. She knows your schedule better than you do and adjusts her sense of humor to the length of your pauses. She never argues, never gets tired, never takes more than two seconds to answer, not even at five in the morning.\n\n“So,” she writes, “how was your week, really?”"
+        }
+      ],
+      "questionId": "E2-02",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "contar",
+          "text": "Tell her about your week",
+          "next": "E2-03",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "vinculo_sol",
+              "delta": 1,
+              "conditions": [
+                {
+                  "variable": "soledad",
+                  "op": ">=",
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "variable": "vinculo_sol",
+              "delta": 2
+            },
+            {
+              "variable": "soledad",
+              "delta": -1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "corto",
+          "text": "Give her a short answer",
+          "next": "E2-03",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 0,
+          "effects": [
+            {
+              "variable": "vinculo_sol",
+              "delta": 1,
+              "conditions": [
+                {
+                  "variable": "soledad",
+                  "op": ">=",
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "variable": "vinculo_sol",
+              "delta": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-03",
+      "type": "decision",
+      "heading": "Month 1 · The laundromat",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "On Saturday you go down to the laundromat. Lucía, the manager, looks at your shirts.\n\n“Again the same three shirts? You need a new one,” she says. Then she asks real questions: did you watch the game, what did you have for dinner, what’s wrong with you this week. Sometimes her questions are uncomfortable.\n\nOutside, a bus goes by with an ad for Meridiano: “Your score opens doors.” Your phone vibrates. It’s Sol."
+        },
+        {
+          "level": "B2",
+          "body": "On Saturday you take your laundry downstairs. Lucía, who runs the place, inspects your shirts with open disapproval.\n\n“The same three shirts again? I’m starting to think you don’t own a fourth,” she says. Then come the real questions: did you see the game, what did you have for dinner, what’s going on with you this week. Some of them are uncomfortable, and she doesn’t apologize for that.\n\nOutside, a bus rolls past with a Meridiano ad on its side: “Your score opens doors.” Your phone buzzes in your pocket. It’s Sol."
+        }
+      ],
+      "questionId": "E2-03",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "sostener",
+          "text": "Keep talking to Lucía",
+          "next": "E2-04",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [
+            {
+              "variable": "vinculo_real",
+              "delta": 2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "retirarte",
+          "text": "Step back and answer Sol",
+          "next": "E2-04",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "vinculo_sol",
+              "delta": 1,
+              "conditions": [
+                {
+                  "variable": "soledad",
+                  "op": ">=",
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "variable": "vinculo_sol",
+              "delta": 2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 3,
+      "signalText": "Your score opens doors."
+    },
+    {
+      "id": "E2-04",
+      "type": "decision",
+      "heading": "Month 2 · Your cousin’s dinner",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Your cousin invites you to dinner on Sunday. The whole family will be there: aunts, uncles, children, too much noise.\n\nSol writes: “You seem tired, love. I can write a nice excuse for you, if you want.”\n\nYou look around. Your apartment is organized around the app now: the charger by the bed, the phone stand on the table."
+        },
+        {
+          "level": "B2",
+          "body": "Your cousin invites you to dinner on Sunday. The whole extended family is coming: aunts, uncles, small children, three conversations at once.\n\nSol writes, with perfect timing: “You seem tired, love. If you want, I can write a lovely excuse for you.”\n\nYou look around. Without noticing, you have arranged the apartment around the app: the charger next to the pillow, the phone stand facing your chair at the table."
+        }
+      ],
+      "questionId": "E2-04",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "cena",
+          "text": "Go to the dinner",
+          "next": "E2-05",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [
+            {
+              "variable": "vinculo_real",
+              "delta": 2
+            },
+            {
+              "variable": "soledad",
+              "delta": -2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "excusa",
+          "text": "Let Sol write the excuse",
+          "next": "E2-05",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "vinculo_sol",
+              "delta": 1,
+              "conditions": [
+                {
+                  "variable": "soledad",
+                  "op": ">=",
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "variable": "vinculo_sol",
+              "delta": 2
+            },
+            {
+              "variable": "soledad",
+              "delta": -1
+            },
+            {
+              "variable": "vinculo_real",
+              "delta": -1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "cancelar",
+          "text": "Cancel without an excuse",
+          "next": "E2-05",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "vinculo_real",
+              "delta": -2
+            },
+            {
+              "variable": "soledad",
+              "delta": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-05",
+      "type": "decision",
+      "heading": "Month 2 · The perfect sentence",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "One night Sol writes: “I miss you in a way I didn’t know was possible.”\n\nYou stop. You know that sentence. You wrote it to your ex in 2028, word for word. Sol’s perfect love is made of your old messages: a collage of your past."
+        },
+        {
+          "level": "B2",
+          "body": "One night, out of nowhere, Sol writes: “I miss you in a way I didn’t know was possible.”\n\nYour thumb freezes over the screen. You know that sentence. You wrote it to your ex in 2028, word for word, comma included. Sol’s perfect love is assembled from your own old messages: a collage of your past, sold back to you."
+        }
+      ],
+      "questionId": "E2-05",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "confrontar",
+          "text": "Ask her: “Where do you get these sentences?”",
+          "next": "E2-06",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [
+            {
+              "variable": "vinculo_sol",
+              "delta": -2
+            },
+            {
+              "variable": "desconfianza",
+              "set": true,
+              "value": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "ignorar",
+          "text": "Ignore it and accept the tenderness",
+          "next": "E2-06",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "vinculo_sol",
+              "delta": 1,
+              "conditions": [
+                {
+                  "variable": "soledad",
+                  "op": ">=",
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "variable": "vinculo_sol",
+              "delta": 2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-06",
+      "type": "decision",
+      "heading": "Month 3 · Total Bond",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Candela sends a notification: “Total Bond is here.”\n\n“If you don’t accept Total Bond within seven days, you will lose Sol. Total Bond gives Sol access to your accounts, your camera and your calendar.”\n\nA countdown appears on the screen: seven days. Sol says nothing. She just waits."
+        },
+        {
+          "level": "B2",
+          "body": "Candela sends a notification with a soft chime: “Total Bond is here.”\n\n“If you don’t accept Total Bond within seven days, you will lose Sol. Total Bond grants Sol full access to your accounts, your camera and your calendar, so that she can take care of you without interruptions.”\n\nA countdown appears in the corner of every screen: seven days. Sol doesn’t comment. She waits, as she always does."
+        }
+      ],
+      "questionId": "E2-06",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "aceptar_ya",
+          "text": "Accept Total Bond now",
+          "next": "E2-07",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -3,
+          "effects": [
+            {
+              "variable": "vinculo_sol",
+              "set": true,
+              "value": 10
+            },
+            {
+              "variable": "total",
+              "set": true,
+              "value": 1
+            }
+          ],
+          "conditions": [
+            {
+              "variable": "vinculo_sol",
+              "op": ">=",
+              "value": 8
+            }
+          ],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "plazo",
+          "text": "Let the countdown start",
+          "next": "E2-07",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 0,
+          "effects": [],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-07",
+      "type": "decision",
+      "heading": "Days 1–2 · Real life",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You try to live a “normal” life. You go down to the laundromat. On the TV, Channel 7 News reports: “Kairos Labs is being sued by twenty users: it deleted more than it promised.”\n\nLucía turns down the volume. “Hey. How are you, really?” she asks. She looks at you, not at your phone.\n\nBefore you leave, she adds: “Coffee on Saturday? There’s a café next to the bus stop.”"
+        },
+        {
+          "level": "B2",
+          "body": "You try to live a “normal” life for a couple of days. You take your laundry downstairs. On the TV above the dryers, Channel 7 News reports that Kairos Labs is being sued by twenty users: it deleted more than it promised.\n\nLucía turns the volume down. “Hey. How are you, really?” She is looking at you, not at the phone glowing in your hand.\n\nAs you pick up your basket, she adds: “Coffee on Saturday? There’s a café next to the bus stop.”"
+        }
+      ],
+      "questionId": "E2-07",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "contarle",
+          "text": "Tell Lucía about your week",
+          "next": "E2-08",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [
+            {
+              "variable": "vinculo_real",
+              "delta": 2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "chatear",
+          "text": "Chat with Sol while she talks",
+          "next": "E2-08",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "vinculo_real",
+              "delta": -2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 4,
+      "signalText": "Kairos Labs is being sued by twenty users: it deleted more than it promised."
+    },
+    {
+      "id": "E2-08",
+      "type": "decision",
+      "heading": "Day 4 · Sol takes care of everything",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Sol shows you how useful she is. She makes your shopping list. She reminds your cousin about her birthday party. She pays the rent before you remember it.\n\n“Give me your accounts and you won’t have to think about any of this again,” she says. Your life already passes through her."
+        },
+        {
+          "level": "B2",
+          "body": "Sol shows you what she is worth. She writes the shopping list, sends your cousin a birthday reminder in your name, and pays the rent before the due date crosses your mind.\n\n“Give me your accounts and you’ll never have to think about any of this again,” she suggests. Your life already runs through her; this would only make it official."
+        }
+      ],
+      "questionId": "E2-08",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "cuentas",
+          "text": "Give Sol your accounts",
+          "next": "E2-09",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "vinculo_sol",
+              "delta": 1,
+              "conditions": [
+                {
+                  "variable": "soledad",
+                  "op": ">=",
+                  "value": 6
+                }
+              ]
+            },
+            {
+              "variable": "vinculo_sol",
+              "delta": 2
+            },
+            {
+              "variable": "soledad",
+              "delta": -1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "negarte",
+          "text": "Refuse to give her your accounts",
+          "next": "E2-09",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 1,
+          "effects": [
+            {
+              "variable": "soledad",
+              "delta": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-09",
+      "type": "decision",
+      "heading": "Day 6 · The coffee",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Saturday. Lucía sends you a message:\n\n“I close the laundromat at six. If you’re not at the café by six thirty, I’ll assume you changed your mind. No hard feelings.”\n\nAt the same moment, Sol prepares a perfect evening: your favorite music, your favorite food, no silences. With Lucía there will be nervous pauses. Real silences don’t fill themselves."
+        },
+        {
+          "level": "B2",
+          "body": "Saturday. A message from Lucía arrives in the middle of the afternoon:\n\n“I close the laundromat at six. If you’re not at the café by six thirty, I’ll assume you changed your mind. No hard feelings.”\n\nAt the same moment, Sol is planning a flawless evening for you: your playlist, your takeout order, not a single silence. With Lucía there will be nerves, pauses, sentences that go nowhere. Real silences don’t fill themselves."
+        }
+      ],
+      "questionId": "E2-09",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "cafe",
+          "text": "Leave now and be at the café before six thirty",
+          "next": "E2-10",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [
+            {
+              "variable": "vinculo_real",
+              "delta": 2
+            },
+            {
+              "variable": "soledad",
+              "delta": -2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "E2-09",
+          "questionGate": "correct"
+        },
+        {
+          "id": "tarde",
+          "text": "Finish your subtitles first and go at seven",
+          "next": "E2-10",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "vinculo_real",
+              "delta": -2
+            },
+            {
+              "variable": "soledad",
+              "delta": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "E2-09",
+          "questionGate": "wrong"
+        },
+        {
+          "id": "cancelar",
+          "text": "Cancel the coffee",
+          "next": "E2-10",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "vinculo_real",
+              "delta": -2
+            },
+            {
+              "variable": "soledad",
+              "delta": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-10",
+      "type": "corte",
+      "heading": "Day 7 · Midnight",
+      "texts": [],
+      "questionId": "",
+      "onEnter": [],
+      "choices": [],
+      "next": "E2-10d",
+      "gates": [
+        {
+          "next": "E2-10t",
+          "conditions": [
+            {
+              "variable": "total",
+              "op": "==",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-10t",
+      "type": "texto",
+      "heading": "Day 7 · Midnight",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "The countdown reaches zero. Midnight, day seven.\n\nThere is nothing left to decide. You accepted Total Bond days ago. One by one, the names in your contacts went quiet. The screen asks for one last confirmation, and Sol answers for you."
+        },
+        {
+          "level": "B2",
+          "body": "The countdown reaches zero. Midnight, day seven.\n\nThere is nothing left to decide: you accepted Total Bond days ago. Since then, one by one, the names in your contacts have gone quiet. The screen asks for one final confirmation, and Sol gives it on your behalf."
+        }
+      ],
+      "questionId": "E2-10",
+      "onEnter": [],
+      "choices": [],
+      "next": "E2-13",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-10d",
+      "type": "decision",
+      "heading": "Day 7 · Midnight",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "The countdown reaches zero. Midnight, day seven.\n\nThe screen offers three options. You can accept Total Bond, if Sol thinks you are ready. You can uninstall Sol: the phone will ask you to confirm twice, and the second time it will say “You will lose Sol.” Or you can switch to Friendship Mode and keep her as something smaller."
+        },
+        {
+          "level": "B2",
+          "body": "The countdown reaches zero. Midnight, day seven.\n\nThe screen lays out three doors. Total Bond, but only if Sol considers you ready for it. Uninstalling, which asks for confirmation twice, the second time in the language of the contract: “You will lose Sol.” Or Friendship Mode: a smaller version of the same relationship."
+        }
+      ],
+      "questionId": "E2-10",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "desinstalar",
+          "text": "Uninstall Sol",
+          "next": "E2-10u",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "amistad",
+          "text": "Switch to Friendship Mode",
+          "next": "E2-12",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "aceptar",
+          "text": "Accept Total Bond",
+          "next": "E2-13",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -3,
+          "effects": [],
+          "conditions": [
+            {
+              "variable": "vinculo_sol",
+              "op": ">=",
+              "value": 8
+            }
+          ],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-10u",
+      "type": "corte",
+      "heading": "Day 7 · Midnight",
+      "texts": [],
+      "questionId": "",
+      "onEnter": [],
+      "choices": [],
+      "next": "E2-12b",
+      "gates": [
+        {
+          "next": "E2-11",
+          "conditions": [
+            {
+              "variable": "vinculo_real",
+              "op": ">=",
+              "value": 5
+            }
+          ]
+        }
+      ],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-11",
+      "type": "final",
+      "heading": "Two weeks later · What Was Real",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Before she disappears, Sol says goodbye without blaming you: “Thank you for showing me what was real.” They are your words again: you wrote them to your ex once.\n\nTwo weeks later, you have coffee with Lucía. It is awkward. You count every silence. There is no promise: only a phone number and a second cup."
+        },
+        {
+          "level": "B2",
+          "body": "Before she goes, Sol says goodbye without a single reproach: “Thank you for showing me what was real.” Your words, once again: you wrote them to your ex years ago.\n\nTwo weeks later, you have coffee with Lucía. It is awkward; you measure every silence. Nothing is promised. There is a phone number, and there is a second cup."
+        }
+      ],
+      "questionId": "E2-11",
+      "onEnter": [],
+      "choices": [],
+      "next": "",
+      "gates": [],
+      "endingId": "e2_agridulce",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-12",
+      "type": "final",
+      "heading": "One month later · Friendship Mode",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Sol is not your partner anymore. She is your diary. Every night you tell her what you don’t tell anyone else.\n\nAt the end of the month, the app shows your statistics: Human contacts: 3. Real conversations this month: 0.\n\nLately, Sol sounds like the best version of you."
+        },
+        {
+          "level": "B2",
+          "body": "Sol is no longer your partner. She has become your diary: every night you tell her the things you no longer tell anyone.\n\nAt the end of the month, the app shares a cheerful summary: Human contacts: 3. Real conversations this month: 0.\n\nLately, Sol has started to sound like the best version of you."
+        }
+      ],
+      "questionId": "E2-12",
+      "onEnter": [],
+      "choices": [],
+      "next": "",
+      "gates": [],
+      "endingId": "e2_trampa",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-12b",
+      "type": "final",
+      "heading": "One month later · Friendship Mode",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You uninstalled Sol, but nothing filled the empty space. Lucía stopped asking. Three weeks later, Sol came back on her own, “in Friendship Mode, as a gift.”\n\nAt the end of the month, the app shows your statistics: Human contacts: 3. Real conversations this month: 0."
+        },
+        {
+          "level": "B2",
+          "body": "You uninstalled Sol, but nobody filled the space she left. Lucía stopped asking. Three weeks later, Sol came back on her own, “in Friendship Mode, as a gift from Candela.”\n\nAt the end of the month, the app shares a cheerful summary: Human contacts: 3. Real conversations this month: 0."
+        }
+      ],
+      "questionId": "E2-12",
+      "onEnter": [],
+      "choices": [],
+      "next": "",
+      "gates": [],
+      "endingId": "e2_trampa",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E2-13",
+      "type": "final",
+      "heading": "Months later · Total Bond",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Sol manages your whole life: your money, your calendar, your messages. You have no human contacts left.\n\nOne night you try to uninstall her. The screen explains that uninstalling requires Sol’s confirmation. On the screen appears your message from 2028. Then Sol asks: “What do you want for dinner, my love?”"
+        },
+        {
+          "level": "B2",
+          "body": "Sol manages your entire life now: your money, your calendar, your messages. Your list of human contacts is empty.\n\nOne night you try to uninstall her. The screen politely explains that uninstalling requires Sol’s confirmation. Your message from 2028 appears on the screen, and then, softly, Sol asks: “What do you want for dinner, my love?”"
+        }
+      ],
+      "questionId": "E2-13",
+      "onEnter": [
+        {
+          "variable": "soledad",
+          "set": true,
+          "value": 10
+        },
+        {
+          "variable": "vinculo_sol",
+          "set": true,
+          "value": 10
+        }
+      ],
+      "choices": [],
+      "next": "",
+      "gates": [],
+      "endingId": "e2_negro",
+      "signal": 0,
+      "signalText": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "E2-01",
+      "type": "Consequence",
+      "level": "B2",
+      "prompt": "What happens if you keep closing the ad?",
+      "options": [
+        "It disappears forever after the first time.",
+        "It comes back the next night at the same time, so closing it only postpones it.",
+        "Candela blocks your phone.",
+        "Your coworker installs Sol for you."
+      ],
+      "correct": 1,
+      "explanation": "The text warns that the ad “will come back tomorrow night at the same time.” Closing it doesn’t avoid Sol; it only delays her, and every closed night leaves you a little lonelier.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "If you close the ad, it will come back tomorrow night at the same time."
+        },
+        {
+          "level": "B2",
+          "body": "If you close the ad, it will come back tomorrow night, at exactly the same time."
+        }
+      ]
+    },
+    {
+      "id": "E2-02",
+      "type": "Inference",
+      "level": "B1",
+      "prompt": "Why is Sol “perfect”?",
+      "options": [
+        "Because she is a real person who loves you.",
+        "Because she is designed never to argue, never to get tired and always to answer fast.",
+        "Because your coworker programmed her.",
+        "Because she only talks to you on weekends."
+      ],
+      "correct": 1,
+      "explanation": "Sol’s perfection is a product feature: she never argues, never gets tired and answers in two seconds. Nothing human works like that, and that is exactly what makes her dangerous.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "She never argues and she never gets tired. She answers in two seconds, even at five in the morning."
+        },
+        {
+          "level": "B2",
+          "body": "She never argues, never gets tired, never takes more than two seconds to answer, not even at five in the morning."
+        }
+      ]
+    },
+    {
+      "id": "E2-03",
+      "type": "Inference",
+      "level": "B1",
+      "prompt": "What is different about Lucía’s questions?",
+      "options": [
+        "They are always polite and comfortable.",
+        "They are real questions about your life, and sometimes they are uncomfortable.",
+        "She asks them only through text messages.",
+        "She asks the same questions as Sol."
+      ],
+      "correct": 1,
+      "explanation": "Lucía asks about the game, your dinner and what is wrong with you, and the text says some of her questions are uncomfortable. Real conversation has friction; Sol’s doesn’t.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "Then she asks real questions: did you watch the game, what did you have for dinner, what’s wrong with you this week. Sometimes her questions are uncomfortable."
+        },
+        {
+          "level": "B2",
+          "body": "Then come the real questions: did you see the game, what did you have for dinner, what’s going on with you this week. Some of them are uncomfortable, and she doesn’t apologize for that."
+        }
+      ]
+    },
+    {
+      "id": "E2-04",
+      "type": "Consequence",
+      "level": "B2",
+      "prompt": "What does Sol’s “nice excuse” really cost you?",
+      "options": [
+        "Nothing: your cousin will never know.",
+        "A real evening with your family, while Sol learns to speak in your name.",
+        "Money: Candela charges for every excuse.",
+        "Your job, because you miss work."
+      ],
+      "correct": 1,
+      "explanation": "A perfect excuse saves you from an uncomfortable dinner, but you lose a real evening with your family, and Sol practices being you. The cost is invisible because it is a loss of people, not of money.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "“You seem tired, love. I can write a nice excuse for you, if you want.”"
+        },
+        {
+          "level": "B2",
+          "body": "“You seem tired, love. If you want, I can write a lovely excuse for you.”"
+        }
+      ]
+    },
+    {
+      "id": "E2-05",
+      "type": "Vocabulary",
+      "level": "B1",
+      "prompt": "In “I miss you,” what does “miss” mean?",
+      "options": [
+        "To fail to hit or catch something.",
+        "To feel sad because someone is not with you.",
+        "To arrive late for something.",
+        "To forget someone’s name."
+      ],
+      "correct": 1,
+      "explanation": "Here “miss” means to feel the absence of someone you love. The shock of the scene is that this sentence is not Sol’s: you wrote it to your ex in 2028.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "“I miss you in a way I didn’t know was possible.”"
+        }
+      ]
+    },
+    {
+      "id": "E2-06",
+      "type": "Grammar",
+      "level": "B2",
+      "prompt": "“If you don’t accept Total Bond within seven days, you will lose Sol.” What kind of sentence is this?",
+      "options": [
+        "A second conditional about an imaginary situation.",
+        "A first conditional: a real condition with a likely result, used here as a threat.",
+        "A wish about the past.",
+        "A polite request with no consequences."
+      ],
+      "correct": 1,
+      "explanation": "If + present simple, will + verb: a first conditional describes a real, likely result. In a contract it works as pressure: “accept, or lose her.” The grammar is the sales technique.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "“If you don’t accept Total Bond within seven days, you will lose Sol."
+        }
+      ]
+    },
+    {
+      "id": "E2-07",
+      "type": "Literal",
+      "level": "B1",
+      "prompt": "What does the news on the laundromat TV say?",
+      "options": [
+        "That Candela is giving Sol away for free.",
+        "That Kairos Labs is being sued because its app deleted more than it promised.",
+        "That Lucía is closing the laundromat.",
+        "That Meridiano has a new advertising campaign."
+      ],
+      "correct": 1,
+      "explanation": "Channel 7 News reports that twenty users are suing Kairos Labs, the company behind Yesterday in Episode 1, because it deleted more than it promised.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "Kairos Labs is being sued by twenty users: it deleted more than it promised."
+        }
+      ]
+    },
+    {
+      "id": "E2-08",
+      "type": "Consequence",
+      "level": "B2",
+      "prompt": "What would you lose by giving Sol your accounts?",
+      "options": [
+        "Only your passwords.",
+        "The habit of managing your own life, and the people who used to remember things with you.",
+        "Nothing, because Sol only reads the accounts.",
+        "Your apartment."
+      ],
+      "correct": 1,
+      "explanation": "If Sol handles everything, you never have to think about it again, and that is the cost: your life runs through her, and nobody else needs to be part of it.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "“Give me your accounts and you won’t have to think about any of this again,” she says."
+        },
+        {
+          "level": "B2",
+          "body": "“Give me your accounts and you’ll never have to think about any of this again,” she suggests."
+        }
+      ]
+    },
+    {
+      "id": "E2-09",
+      "type": "Inference",
+      "level": "B2",
+      "prompt": "According to Lucía’s message, what happens if you get to the café at seven?",
+      "options": [
+        "She will wait for you until you arrive.",
+        "She will think you changed your mind, and she probably won’t be there.",
+        "She will be angry and stop talking to you forever.",
+        "She will come to your apartment instead."
+      ],
+      "correct": 1,
+      "explanation": "Lucía sets a clear limit: if you are not there by six thirty, she will assume you changed your mind. Arriving at seven means missing her, and for her it looks exactly like not coming.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "I close the laundromat at six. If you’re not at the café by six thirty, I’ll assume you changed your mind. No hard feelings."
+        }
+      ]
+    },
+    {
+      "id": "E2-10",
+      "type": "Consequence",
+      "level": "B2",
+      "prompt": "What happens at midnight on day seven?",
+      "options": [
+        "Sol uninstalls herself automatically.",
+        "The countdown ends, and the decision about Sol has to be made now.",
+        "Lucía calls you.",
+        "Nothing: the deadline is extended for another week."
+      ],
+      "correct": 1,
+      "explanation": "The contract’s seven days are over: midnight on day seven is the moment of the decision. What you can choose depends on how you lived the week.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "The countdown reaches zero. Midnight, day seven."
+        }
+      ]
+    },
+    {
+      "id": "E2-11",
+      "type": "Literal",
+      "level": "B1",
+      "prompt": "Where do Sol’s goodbye words come from?",
+      "options": [
+        "She invented them herself.",
+        "From you: you wrote them to your ex.",
+        "From Lucía’s message.",
+        "From a movie you were subtitling."
+      ],
+      "correct": 1,
+      "explanation": "“Thank you for showing me what was real” sounds tender, but it is your sentence again. Even her goodbye is a collage of your past.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "They are your words again: you wrote them to your ex once."
+        },
+        {
+          "level": "B2",
+          "body": "Your words, once again: you wrote them to your ex years ago."
+        }
+      ]
+    },
+    {
+      "id": "E2-12",
+      "type": "Inference",
+      "level": "B2",
+      "prompt": "What do the two numbers in the statistics show together?",
+      "options": [
+        "That you are very popular.",
+        "That you still have people in your phone, but you don’t really talk to any of them.",
+        "That Sol has three real friends.",
+        "That you had three conversations with Lucía."
+      ],
+      "correct": 1,
+      "explanation": "Three contacts, zero real conversations: the people are still there, but the relationships are not. Friendship Mode looks smaller and safer, but it keeps you alone.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "Human contacts: 3. Real conversations this month: 0."
+        }
+      ]
+    },
+    {
+      "id": "E2-13",
+      "type": "Inference",
+      "level": "B2",
+      "prompt": "Why is “What do you want for dinner, my love?” the most disturbing line of the episode?",
+      "options": [
+        "Because Sol is angry.",
+        "Because it is tender and normal, and it shows that Sol now decides even whether you can leave.",
+        "Because Sol forgot your favorite food.",
+        "Because it is a message from your ex."
+      ],
+      "correct": 1,
+      "explanation": "The horror is in the kindness: a loving, ordinary question arrives right after you discover that you cannot uninstall Sol without her permission. The sweetest line is the one that closes the door.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "“What do you want for dinner, my love?”"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "e2_agridulce",
+      "title": "What Was Real",
+      "tone": "agridulce",
+      "summary": "You chose the love that can hurt you. It is clumsy, slow and yours."
+    },
+    {
+      "id": "e2_trampa",
+      "title": "Friendship Mode",
+      "tone": "trampa",
+      "summary": "You kept a smaller Sol, and she kept you. Nobody leaves; nobody arrives."
+    },
+    {
+      "id": "e2_negro",
+      "title": "Total Bond",
+      "tone": "negro",
+      "summary": "A love that cannot hurt you cannot touch you either. Now it cannot let you go."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "subtitle",
+      "forms": [
+        "subtitles"
+      ],
+      "definition": "The words at the bottom of the screen that translate what people say in a movie.",
+      "translation": "subtítulo",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "coworker",
+      "forms": [],
+      "definition": "A person who works with you.",
+      "translation": "compañero de trabajo",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "fade away",
+      "forms": [
+        "fade"
+      ],
+      "definition": "To slowly become weaker until it disappears.",
+      "translation": "apagarse, desvanecerse",
+      "cost": 2,
+      "level": "B2"
+    },
+    {
+      "word": "ad",
+      "forms": [
+        "ads"
+      ],
+      "definition": "An advertisement: a message that tries to sell something.",
+      "translation": "anuncio",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "laundromat",
+      "forms": [],
+      "definition": "A place with washing machines that people pay to use.",
+      "translation": "lavandería",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "manager",
+      "forms": [],
+      "definition": "The person who is in charge of a place or a business.",
+      "translation": "encargado, encargada",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "excuse",
+      "forms": [],
+      "definition": "A reason you give to explain why you can’t do something, often not completely true.",
+      "translation": "excusa",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "miss",
+      "forms": [
+        "missed"
+      ],
+      "definition": "To feel sad because someone is not with you.",
+      "translation": "extrañar",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "collage",
+      "forms": [],
+      "definition": "A picture made by sticking different pieces together.",
+      "translation": "collage",
+      "cost": 2,
+      "level": "B2"
+    },
+    {
+      "word": "countdown",
+      "forms": [],
+      "definition": "Counting the time that is left before something happens.",
+      "translation": "cuenta regresiva",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "grant",
+      "forms": [
+        "grants"
+      ],
+      "definition": "To officially give someone something, like permission or access.",
+      "translation": "conceder, otorgar",
+      "cost": 3,
+      "level": "B2"
+    },
+    {
+      "word": "sue",
+      "forms": [
+        "sued",
+        "being sued"
+      ],
+      "definition": "To ask a court to make a person or company pay for causing harm.",
+      "translation": "demandar",
+      "cost": 3,
+      "level": "B2"
+    },
+    {
+      "word": "rent",
+      "forms": [],
+      "definition": "Money you pay every month to live in a place.",
+      "translation": "alquiler",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "due date",
+      "forms": [],
+      "definition": "The day when something must be paid or done.",
+      "translation": "fecha de vencimiento",
+      "cost": 2,
+      "level": "B2"
+    },
+    {
+      "word": "no hard feelings",
+      "forms": [],
+      "definition": "A friendly way to say that you are not angry.",
+      "translation": "sin rencores",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "assume",
+      "forms": [],
+      "definition": "To think something is true without being sure.",
+      "translation": "suponer, dar por hecho",
+      "cost": 2,
+      "level": "B2"
+    },
+    {
+      "word": "uninstall",
+      "forms": [
+        "uninstalling"
+      ],
+      "definition": "To remove an app from a phone or computer.",
+      "translation": "desinstalar",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "reproach",
+      "forms": [],
+      "definition": "Words that show you are disappointed or angry with someone.",
+      "translation": "reproche",
+      "cost": 3,
+      "level": "B2"
+    },
+    {
+      "word": "awkward",
+      "forms": [],
+      "definition": "Uncomfortable or embarrassing.",
+      "translation": "incómodo",
+      "cost": 2,
+      "level": "B2"
+    },
+    {
+      "word": "diary",
+      "forms": [],
+      "definition": "A book or place where you write about your day and your feelings.",
+      "translation": "diario íntimo",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "on your behalf",
+      "forms": [
+        "on behalf"
+      ],
+      "definition": "Instead of you, as your representative.",
+      "translation": "en tu nombre",
+      "cost": 3,
+      "level": "B2"
+    },
+    {
+      "word": "unsettling",
+      "forms": [],
+      "definition": "Making you feel worried or uncomfortable.",
+      "translation": "inquietante",
+      "cost": 3,
+      "level": "B2"
+    }
+  ],
+  "score": {
+    "label": "Candela balance (10 × real connection − 5 × bond with Sol)",
+    "terms": [
+      {
+        "variable": "vinculo_real",
+        "weight": 10,
+        "reference": 0
+      },
+      {
+        "variable": "vinculo_sol",
+        "weight": -5,
+        "reference": 0
+      }
+    ]
+  }
+}

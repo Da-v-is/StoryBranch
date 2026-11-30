@@ -1,0 +1,1517 @@
+{
+  "id": "e3",
+  "contentVersion": 1,
+  "language": "en",
+  "title": "Aval",
+  "subtitle": "Episode 3 · Other people’s eyes",
+  "startNode": "E3-01",
+  "variables": [
+    {
+      "name": "aval_score",
+      "label": "Your Aval score",
+      "min": 1,
+      "max": 5,
+      "initial": 4.5,
+      "visible": true,
+      "decimals": 2
+    },
+    {
+      "name": "marta_score",
+      "label": "Marta’s score",
+      "min": 1,
+      "max": 5,
+      "initial": 4.4,
+      "visible": true,
+      "decimals": 2
+    },
+    {
+      "name": "conformidad",
+      "label": "Conformity",
+      "min": 0,
+      "max": 10,
+      "initial": 0,
+      "visible": false,
+      "decimals": 1
+    },
+    {
+      "name": "asociacion",
+      "label": "Recorded association",
+      "min": 0,
+      "max": 1,
+      "initial": 0,
+      "visible": false,
+      "decimals": 0
+    },
+    {
+      "name": "clics",
+      "label": "Opportunities accepted",
+      "min": 0,
+      "max": 20,
+      "initial": 0,
+      "visible": false,
+      "decimals": 0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "E3-01",
+      "type": "decision",
+      "heading": "Day 1 · Downtown",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Your phone lights up. The number is not in your contacts: “Your score has changed. Do you want to see why?”\n\nAt the train station, a Meridiano sign explains the rules: “Your score opens doors. Below 3.2: social quarantine.” On a big corporate screen there is a list called “Discontinued services: Yesterday, Pulse, Nest+.” The Yesterday logo is faded.\n\nThen you visit the apartment with Marta. It is beautiful. The agent says it out loud: “We need 4.9 per applicant.” Your score is 4.5. Marta looks at you, full of hope."
+        },
+        {
+          "level": "B2",
+          "body": "Your phone lights up with a message from a number you don’t have saved: “Your score has changed. Do you want to see why?”\n\nAt the train station, a Meridiano sign spells out the border: “Your score opens doors. Below 3.2: social quarantine.” On a giant corporate screen downtown, a list scrolls past under the title “Discontinued services: Yesterday, Pulse, Nest+.” The Yesterday logo has already faded to gray.\n\nThen you tour the apartment with Marta. It is full of light. The agent says it out loud, smiling: “We need 4.9 per applicant.” Your score is 4.5. Marta is already choosing where the table will go."
+        }
+      ],
+      "questionId": "E3-01",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "aplicar",
+          "text": "Apply together with Marta",
+          "next": "E3-02",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 0,
+          "effects": [],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "renunciar",
+          "text": "Say, in front of her, that you don’t need the apartment",
+          "next": "E3-02",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 0,
+          "effects": [
+            {
+              "variable": "aval_score",
+              "delta": -0.1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 5,
+      "signalText": "Discontinued services: Yesterday"
+    },
+    {
+      "id": "E3-02",
+      "type": "decision",
+      "heading": "Day 1 · The advisor",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "That evening, a Meridiano advisor calls you. He is very polite.\n\n“Good evening. Your profile has great opportunities,” he says. “We only need to adjust your network. Some of your contacts are lowering your value. We recommend reducing your exposure to them.”\n\nHe talks about you as if you were an investment."
+        },
+        {
+          "level": "B2",
+          "body": "That evening, a Meridiano advisor calls. His voice is warm and perfectly professional.\n\n“Good evening, and thank you for taking my call. Your profile has significant growth opportunities,” he says. “It is simply a matter of adjusting your network. Certain contacts are reducing your value, and we would recommend limiting your exposure to them.”\n\nHe speaks about you the way a banker speaks about a portfolio."
+        }
+      ],
+      "questionId": "E3-02",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "escuchar",
+          "text": "Listen to the advisor",
+          "next": "E3-03",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "conformidad",
+              "delta": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "colgar",
+          "text": "Hang up",
+          "next": "E3-03",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 1,
+          "effects": [],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-03",
+      "type": "decision",
+      "heading": "Day 2 · Gloria’s bookstore",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "In Highland Park there is a small bookstore. Gloria, the owner, is sixty-seven. Her bookstore is off-grid: she doesn’t sell books, she lends them.\n\nShe gives you a novel “in exchange for a conversation.” Above her head, her score floats, small and red: 2.1.\n\nWhen you leave, the Aval app asks you to review the bookstore. It suggests a review for you: “Disorganized. Not recommended.”"
+        },
+        {
+          "level": "B2",
+          "body": "In Highland Park there is a narrow bookstore that smells of dust and coffee. Gloria, who runs it, is sixty-seven and off-grid by choice: she doesn’t sell books, she lends them.\n\nShe hands you a novel “on account of a conversation.” Above her head, her score floats, small and slightly embarrassing: 2.1.\n\nAs you step outside, the Aval app asks you to rate the bookstore and helpfully drafts a review for you: “Disorganized. Not recommended.”"
+        }
+      ],
+      "questionId": "E3-03",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "defender",
+          "text": "Write a good review of the bookstore",
+          "next": "E3-04",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [
+            {
+              "variable": "aval_score",
+              "delta": -0.1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "sugerida",
+          "text": "Post the review the app suggests",
+          "next": "E3-04",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "conformidad",
+              "delta": 1
+            },
+            {
+              "variable": "aval_score",
+              "delta": 0.05
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "nada",
+          "text": "Don’t write a review",
+          "next": "E3-04",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 0,
+          "effects": [],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-04",
+      "type": "decision",
+      "heading": "Day 2 · The Aval line",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "At the supermarket there are two lines. The Aval line is fast, for people with 4.0 or more. The other line is long.\n\nIn front of you, in the long line, an older man from the Dominican Republic is paying with coins. His score is 2.9. He is slow, and he apologizes to everyone."
+        },
+        {
+          "level": "B2",
+          "body": "At the supermarket there are two lines: the Aval express lane for scores of 4.0 and above, and the long one for everyone else.\n\nIn front of you in the long line, an older man from the Dominican Republic is counting coins onto the counter. His score is 2.9. He takes his time, and he keeps apologizing to the people behind him."
+        }
+      ],
+      "questionId": "E3-04",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "rapida",
+          "text": "Move to the fast Aval line",
+          "next": "E3-05",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "conformidad",
+              "delta": 1
+            },
+            {
+              "variable": "aval_score",
+              "delta": 0.05
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "aguantar",
+          "text": "Stay in the long line",
+          "next": "E3-05",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 0,
+          "effects": [],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "ceder",
+          "text": "Let the man with the lower score go first",
+          "next": "E3-05",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [
+            {
+              "variable": "aval_score",
+              "delta": -0.05
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-05",
+      "type": "decision",
+      "heading": "Day 3 · Back to the bookstore",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You go back to the bookstore to return the novel. This time Marta comes with you.\n\nThere is a camera on the corner. A sign by the door says: “Aval notice: every customer who enters an off-grid business is recorded. People who stay outside are not recorded.”\n\nMarta wants to see the bookstore. Her score is 4.4, and she needs it."
+        },
+        {
+          "level": "B2",
+          "body": "You go back to return the novel, and this time Marta comes along.\n\nThere is a camera on the corner, pointed at the door. A small sign by the door, half hidden by a plant, reads: “Aval notice: every customer who enters an off-grid business is recorded. People who stay outside are not recorded.”\n\nMarta is curious about the place. Her score is 4.4, and she cannot afford to lose much of it."
+        }
+      ],
+      "questionId": "E3-05",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "invitar",
+          "text": "Invite Marta to come in with you",
+          "next": "E3-06",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "asociacion",
+              "set": true,
+              "value": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "esperar",
+          "text": "Ask Marta to wait outside",
+          "next": "E3-06",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [],
+          "conditions": [],
+          "requiresQuestion": "E3-05",
+          "questionGate": "correct"
+        },
+        {
+          "id": "juntos",
+          "text": "Go in together: the camera records everyone anyway",
+          "next": "E3-06",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "asociacion",
+              "set": true,
+              "value": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "E3-05",
+          "questionGate": "wrong"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-06",
+      "type": "decision",
+      "heading": "Day 4 · The notification",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "A friendly notification arrives: “Good news! Your score is going up. Your contact Marta has changed: 4.4 → 4.2. Reason: recent associations.”\n\nThe same screen celebrates your score and announces her fall. Marta hasn’t said anything yet."
+        },
+        {
+          "level": "B2",
+          "body": "A cheerful notification arrives: “Good news! Your score is trending up. Your contact Marta has changed: 4.4 → 4.2. Reason: recent associations.”\n\nThe same screen that celebrates your rise announces her fall, in the same friendly font. Marta hasn’t mentioned it."
+        }
+      ],
+      "questionId": "E3-06",
+      "onEnter": [
+        {
+          "variable": "marta_score",
+          "delta": -0.2
+        }
+      ],
+      "choices": [
+        {
+          "id": "preguntar",
+          "text": "Ask Marta about the notification",
+          "next": "E3-07",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "callar",
+          "text": "Say nothing",
+          "next": "E3-07",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "conformidad",
+              "delta": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-07",
+      "type": "decision",
+      "heading": "Days 4–6 · Growth opportunities",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "For three days, the app offers you twenty “growth opportunities.” Each one asks you to move away a little from someone with a low score. The first one has a name: “Reduce contact with Gloria.”\n\nEach click raises your score by 0.02. The app doesn’t say what happens to the people you move away from. That will be calculated on day seven."
+        },
+        {
+          "level": "B2",
+          "body": "For three days, the app offers you twenty “growth opportunities.” Each one invites you to distance yourself, just a little, from someone with a low score. The first one even has a name: “Reduce contact with Gloria.”\n\nEvery accepted click adds 0.02 to your score, instantly. What happens to the people you distance yourself from is not shown: that will be settled on day seven."
+        }
+      ],
+      "questionId": "E3-07",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "clic",
+          "text": "Accept one opportunity",
+          "next": "",
+          "stay": true,
+          "maxUses": 20,
+          "quality": -1,
+          "effects": [
+            {
+              "variable": "clics",
+              "delta": 1
+            },
+            {
+              "variable": "conformidad",
+              "delta": 0.5
+            },
+            {
+              "variable": "aval_score",
+              "delta": 0.02
+            }
+          ],
+          "conditions": [
+            {
+              "variable": "clics",
+              "op": "<",
+              "value": 20
+            }
+          ],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "cinco",
+          "text": "Accept five opportunities",
+          "next": "",
+          "stay": true,
+          "maxUses": 4,
+          "quality": -3,
+          "effects": [
+            {
+              "variable": "clics",
+              "delta": 5
+            },
+            {
+              "variable": "conformidad",
+              "delta": 2.5
+            },
+            {
+              "variable": "aval_score",
+              "delta": 0.1
+            }
+          ],
+          "conditions": [
+            {
+              "variable": "clics",
+              "op": "<=",
+              "value": 15
+            }
+          ],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "basta",
+          "text": "Close the app",
+          "next": "E3-08",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 0,
+          "effects": [],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-08",
+      "type": "decision",
+      "heading": "Day 5 · Dinner",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You have dinner with Marta. Your score floats above the table. She looks at it and says nothing for a long time.\n\nThen she says: “My score went down again. It can’t be a coincidence.”\n\nYou suspect how the system works. She suspects your silence."
+        },
+        {
+          "level": "B2",
+          "body": "Dinner with Marta. Your score hovers above the table like a third guest. She looks at it and doesn’t say anything for a long time.\n\nFinally: “My score went down again. It can’t be a coincidence.”\n\nYou suspect how the mechanism works. She suspects your silence."
+        }
+      ],
+      "questionId": "E3-08",
+      "onEnter": [
+        {
+          "variable": "marta_score",
+          "delta": -0.4
+        }
+      ],
+      "choices": [
+        {
+          "id": "contar",
+          "text": "Tell her what you suspect",
+          "next": "E3-09",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "mentir",
+          "text": "Lie: “Everything is fine”",
+          "next": "E3-09",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "conformidad",
+              "delta": 1
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-09",
+      "type": "decision",
+      "heading": "Day 6 · The deposit",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Marta’s score falls to 3.4. She needs money for the deposit on the apartment, and she asks the bank for a loan. The bank app blocks the loan in front of you: “Applicant at risk.”\n\nShe turns to you. “Can you lend me the money?” Aval warns you: “Transfers to at-risk accounts affect your score.”"
+        },
+        {
+          "level": "B2",
+          "body": "Marta’s score drops to 3.4. She needs money for the apartment deposit and applies for a loan from her phone. The bank blocks it live, right in front of you: “Applicant at risk.”\n\nShe turns to you. “Can you lend me the money?” Before you can answer, Aval adds a gentle warning: “Transfers to at-risk accounts affect your score.”"
+        }
+      ],
+      "questionId": "E3-09",
+      "onEnter": [
+        {
+          "variable": "marta_score",
+          "delta": -0.4
+        }
+      ],
+      "choices": [
+        {
+          "id": "prestar",
+          "text": "Lend her the money",
+          "next": "E3-10",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [
+            {
+              "variable": "aval_score",
+              "delta": -0.1
+            },
+            {
+              "variable": "marta_score",
+              "delta": 0.6
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "excusa",
+          "text": "Make up an excuse",
+          "next": "E3-10",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "conformidad",
+              "delta": 1
+            },
+            {
+              "variable": "marta_score",
+              "delta": -0.2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-10",
+      "type": "corte",
+      "heading": "Day 7 · The signing",
+      "texts": [],
+      "questionId": "",
+      "onEnter": [
+        {
+          "variable": "marta_score",
+          "delta": -0.4,
+          "conditions": [
+            {
+              "variable": "asociacion",
+              "op": "==",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "variable": "marta_score",
+          "set": true,
+          "value": 3.1,
+          "conditions": [
+            {
+              "variable": "conformidad",
+              "op": ">=",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "variable": "aval_score",
+          "set": true,
+          "value": 4.9,
+          "conditions": [
+            {
+              "variable": "conformidad",
+              "op": ">=",
+              "value": 8
+            }
+          ]
+        }
+      ],
+      "choices": [],
+      "next": "E3-10c",
+      "gates": [
+        {
+          "next": "E3-10n",
+          "conditions": [
+            {
+              "variable": "conformidad",
+              "op": ">=",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "next": "E3-10m",
+          "conditions": [
+            {
+              "variable": "conformidad",
+              "op": ">",
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-10n",
+      "type": "texto",
+      "heading": "Day 7 · The signing",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "The signing is today at noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nYour score is 4.9. You didn’t need the last push: the system signs for you. A small message says: “Network adjustment completed.” Marta’s score changes too."
+        },
+        {
+          "level": "B2",
+          "body": "The signing is scheduled for noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nYour score reads 4.9. There is no last push to accept: the system signs on your behalf. A discreet line appears at the bottom of the contract: “Network adjustment completed.” Somewhere, Marta’s score changes as well."
+        }
+      ],
+      "questionId": "E3-10",
+      "onEnter": [],
+      "choices": [],
+      "next": "E3-13",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-10m",
+      "type": "decision",
+      "heading": "Day 7 · The signing",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "The signing is today at noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nThe advisor calls one last time. “You are very close. I can offer you a final push to 4.9. It only requires one last distance.” He doesn’t say from whom. You both know he means Marta.\n\nIf you say no, Meridiano will charge a fee for leaving the program."
+        },
+        {
+          "level": "B2",
+          "body": "The signing is scheduled for noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nThe advisor calls one last time. “You are remarkably close. I can offer you a final push to 4.9. It requires only one last adjustment of distance.” He doesn’t say from whom. He doesn’t need to.\n\nIf you decline, Meridiano will apply a fee for leaving the program early."
+        }
+      ],
+      "questionId": "E3-10",
+      "onEnter": [],
+      "choices": [
+        {
+          "id": "empujon",
+          "text": "Accept the last push and sign",
+          "next": "E3-10f",
+          "stay": false,
+          "maxUses": 0,
+          "quality": -2,
+          "effects": [
+            {
+              "variable": "aval_score",
+              "set": true,
+              "value": 4.9
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        },
+        {
+          "id": "declinar",
+          "text": "Decline it and leave the system with Gloria",
+          "next": "E3-10b",
+          "stay": false,
+          "maxUses": 0,
+          "quality": 2,
+          "effects": [
+            {
+              "variable": "aval_score",
+              "delta": -0.2
+            }
+          ],
+          "conditions": [],
+          "requiresQuestion": "",
+          "questionGate": "any"
+        }
+      ],
+      "next": "",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-10c",
+      "type": "texto",
+      "heading": "Day 7 · The signing",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "The signing is today at noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nYour application is denied: you are far from 4.9. Nobody offers you a last push. That night, you go to Gloria’s bookstore and sign the form to leave the system."
+        },
+        {
+          "level": "B2",
+          "body": "The signing is scheduled for noon. Today the system doesn’t ask what you want. It reads what you did all week.\n\nYour application is denied: you are nowhere near 4.9, and nobody offers you a last push. That night you walk to Gloria’s bookstore and sign the form to leave the system."
+        }
+      ],
+      "questionId": "E3-10",
+      "onEnter": [],
+      "choices": [],
+      "next": "E3-10b",
+      "gates": [],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-10f",
+      "type": "corte",
+      "heading": "Day 7 · The signing",
+      "texts": [],
+      "questionId": "",
+      "onEnter": [],
+      "choices": [],
+      "next": "E3-12b",
+      "gates": [
+        {
+          "next": "E3-12",
+          "conditions": [
+            {
+              "variable": "marta_score",
+              "op": ">=",
+              "value": 4.0
+            }
+          ]
+        }
+      ],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-10b",
+      "type": "corte",
+      "heading": "Day 7 · Off the grid",
+      "texts": [],
+      "questionId": "",
+      "onEnter": [],
+      "choices": [],
+      "next": "E3-11",
+      "gates": [
+        {
+          "next": "E3-11b",
+          "conditions": [
+            {
+              "variable": "marta_score",
+              "op": "<",
+              "value": 3.2
+            }
+          ]
+        }
+      ],
+      "endingId": "",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-11",
+      "type": "final",
+      "heading": "Weeks later · Off the Grid",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You live off the grid now. You share a borrowed workshop and a small table with people who have low scores. You share what little you have. Gloria’s bookstore opens at night.\n\nYou lost the apartment. Marta doesn’t come: she can’t afford to be free."
+        },
+        {
+          "level": "B2",
+          "body": "You live off the grid now: a borrowed workshop, a small table, people with low scores sharing what little there is. Gloria’s bookstore opens at night.\n\nYou lost the apartment. Marta doesn’t come: she can’t afford to be free."
+        }
+      ],
+      "questionId": "E3-11",
+      "onEnter": [],
+      "choices": [],
+      "next": "",
+      "gates": [],
+      "endingId": "e3_agridulce",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-11b",
+      "type": "final",
+      "heading": "Weeks later · Off the Grid",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You live off the grid now, with Gloria and a few people who share what little they have.\n\nMarta’s score fell below 3.2 on day seven. She is in social quarantine: no lines, no loans, no visits. You left the system, but the system kept her. Marta doesn’t come: she can’t afford to be free."
+        },
+        {
+          "level": "B2",
+          "body": "You live off the grid now, with Gloria and a handful of people who share what little there is.\n\nOn day seven, Marta’s score fell below 3.2. She is in social quarantine: no express lines, no loans, no visitors. You left the system; the system kept her. Marta doesn’t come: she can’t afford to be free."
+        }
+      ],
+      "questionId": "E3-11",
+      "onEnter": [],
+      "choices": [],
+      "next": "",
+      "gates": [],
+      "endingId": "e3_agridulce",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-12",
+      "type": "final",
+      "heading": "Months later · The Apartment",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You sign. The apartment is beautiful, full of light, exactly as Marta imagined it.\n\nYou have dinner every night in silence, each of you with your own phone. You don’t know anymore if you choose each other or just rate each other well."
+        },
+        {
+          "level": "B2",
+          "body": "You sign. The apartment is beautiful, full of light, exactly as Marta imagined it on the first day.\n\nDinners happen in silence now, each of you lit by your own phone. You don’t know anymore if you choose each other or just rate each other well."
+        }
+      ],
+      "questionId": "E3-12",
+      "onEnter": [],
+      "choices": [],
+      "next": "",
+      "gates": [],
+      "endingId": "e3_trampa",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-12b",
+      "type": "final",
+      "heading": "Months later · The Apartment",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "You sign. The apartment is beautiful, but Marta signs with a damaged score: the system remembers the visit to the bookstore.\n\nYou have dinner every night in silence. Neither of you mentions the numbers. You don’t know anymore if you choose each other or just rate each other well."
+        },
+        {
+          "level": "B2",
+          "body": "You sign. The apartment is beautiful, but Marta signs with a bruised score: the system has not forgotten the visit to the bookstore.\n\nDinners happen in silence. Neither of you mentions the numbers anymore. You don’t know anymore if you choose each other or just rate each other well."
+        }
+      ],
+      "questionId": "E3-12",
+      "onEnter": [],
+      "choices": [],
+      "next": "",
+      "gates": [],
+      "endingId": "e3_trampa",
+      "signal": 0,
+      "signalText": ""
+    },
+    {
+      "id": "E3-13",
+      "type": "final",
+      "heading": "Day 7 · 4.9",
+      "texts": [
+        {
+          "level": "B1",
+          "body": "Marta’s score falls to 3.1. She enters social quarantine.\n\nThen you understand: every opportunity you accepted was a report about her. Her last message says: “I don’t know you.”\n\nThe city smiles at you. The unknown number writes: “We have updated your reflection. Thank you for participating.”"
+        },
+        {
+          "level": "B2",
+          "body": "Marta’s score falls to 3.1, and she enters social quarantine.\n\nOnly then do you understand the mechanism: every opportunity you accepted was, quietly, a report about her. Her last message reads: “I don’t know you.”\n\nThe city smiles at you now. The unknown number writes one last time: “We have updated your reflection. Thank you for participating.”"
+        }
+      ],
+      "questionId": "E3-13",
+      "onEnter": [],
+      "choices": [],
+      "next": "",
+      "gates": [],
+      "endingId": "e3_negro",
+      "signal": 0,
+      "signalText": ""
+    }
+  ],
+  "questions": [
+    {
+      "id": "E3-01",
+      "type": "Literal",
+      "level": "B1",
+      "prompt": "Which numbers decide the week?",
+      "options": [
+        "You need 4.5; you have 4.9; quarantine starts at 3.2.",
+        "You need 4.9; you have 4.5; below 3.2 there is social quarantine.",
+        "You need 3.2; you have 4.5; quarantine starts at 4.9.",
+        "You need 4.4; you have 4.9; there is no quarantine."
+      ],
+      "correct": 1,
+      "explanation": "The agent asks for 4.9 per applicant, your score is 4.5, and the Meridiano sign marks the border: below 3.2, social quarantine. You need 0.4 more in seven days.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "“We need 4.9 per applicant.” Your score is 4.5."
+        },
+        {
+          "level": "B2",
+          "body": "“We need 4.9 per applicant.” Your score is 4.5."
+        }
+      ]
+    },
+    {
+      "id": "E3-02",
+      "type": "Pragmatics",
+      "level": "B2",
+      "prompt": "Why does the advisor talk about “opportunities” and “reducing your exposure”?",
+      "options": [
+        "Because he is giving you financial advice about the stock market.",
+        "Because he uses polite business language to ask you to stay away from people with low scores.",
+        "Because he wants to sell you insurance.",
+        "Because he is worried about your health."
+      ],
+      "correct": 1,
+      "explanation": "The advisor uses the vocabulary of investment and customer service. Behind the polite words, the message is simple: abandon the people who lower your score.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "We recommend reducing your exposure to them."
+        },
+        {
+          "level": "B2",
+          "body": "we would recommend limiting your exposure to them."
+        }
+      ]
+    },
+    {
+      "id": "E3-03",
+      "type": "Consequence",
+      "level": "B2",
+      "prompt": "Who is hurt if you post the review the app suggests?",
+      "options": [
+        "Nobody, because it is only an opinion.",
+        "Gloria’s bookstore: fewer people will find it, even if her score doesn’t change.",
+        "Marta, because she will lose 0.4.",
+        "You, because your score goes down."
+      ],
+      "correct": 1,
+      "explanation": "The suggested review raises your score, but it makes the bookstore less visible. The victim is diffuse: Gloria has no score left to lose, so the damage doesn’t look like damage.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "“Disorganized. Not recommended.”"
+        }
+      ]
+    },
+    {
+      "id": "E3-04",
+      "type": "Pragmatics",
+      "level": "B1",
+      "prompt": "Why does the older man keep apologizing?",
+      "options": [
+        "Because he is angry with the cashier.",
+        "Because he knows people with higher scores see him as slow, and he feels he is in their way.",
+        "Because he has forgotten his wallet.",
+        "Because he works at the supermarket."
+      ],
+      "correct": 1,
+      "explanation": "In a world of fast lines for high scores, a slow man with a 2.9 feels that he is bothering everyone. His apologies show how the system makes people ashamed.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "He is slow, and he apologizes to everyone."
+        },
+        {
+          "level": "B2",
+          "body": "He takes his time, and he keeps apologizing to the people behind him."
+        }
+      ]
+    },
+    {
+      "id": "E3-05",
+      "type": "Consequence",
+      "level": "B2",
+      "prompt": "According to the sign, who will Aval record?",
+      "options": [
+        "Everyone who walks past the bookstore.",
+        "Only the people who go inside the bookstore.",
+        "Only people with a score below 3.2.",
+        "Nobody: the camera is not working."
+      ],
+      "correct": 1,
+      "explanation": "The sign is precise: everyone who enters is recorded, and people who stay outside are not. If Marta waits outside, she is protected. If you misread the sign, you think there is no difference.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "every customer who enters an off-grid business is recorded. People who stay outside are not recorded."
+        }
+      ]
+    },
+    {
+      "id": "E3-06",
+      "type": "Literal",
+      "level": "B1",
+      "prompt": "What does the notification say about Marta?",
+      "options": [
+        "Her score went up from 4.2 to 4.4.",
+        "Her score went down from 4.4 to 4.2 because of recent associations.",
+        "She has entered social quarantine.",
+        "She has moved to a new apartment."
+      ],
+      "correct": 1,
+      "explanation": "The notification shows the change 4.4 → 4.2 and gives the reason: “recent associations.” The same screen celebrates your score going up.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "Your contact Marta has changed: 4.4 → 4.2. Reason: recent associations."
+        }
+      ]
+    },
+    {
+      "id": "E3-07",
+      "type": "Consequence",
+      "level": "B2",
+      "prompt": "What does each “growth opportunity” do?",
+      "options": [
+        "It raises your score and helps the person you move away from.",
+        "It raises your score a little right away, and the cost for others is calculated later, on day seven.",
+        "It lowers your score but helps Marta.",
+        "It has no effect until you sign."
+      ],
+      "correct": 1,
+      "explanation": "Each click pays you 0.02 immediately; the damage to the people you move away from is settled on day seven. The system pays in small visible amounts and charges in one big block.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "Each click raises your score by 0.02."
+        },
+        {
+          "level": "B2",
+          "body": "Every accepted click adds 0.02 to your score, instantly."
+        }
+      ]
+    },
+    {
+      "id": "E3-08",
+      "type": "Grammar",
+      "level": "B2",
+      "prompt": "“It can’t be a coincidence.” What does “can’t be” express here?",
+      "options": [
+        "A rule that forbids something.",
+        "A strong conclusion: Marta is almost sure that it is not a coincidence.",
+        "A lack of ability.",
+        "A polite request."
+      ],
+      "correct": 1,
+      "explanation": "Can’t + be is a modal of deduction: the speaker is almost certain something is impossible. Marta has drawn a conclusion; your answer decides whether she draws it alone.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "“My score went down again. It can’t be a coincidence.”"
+        }
+      ]
+    },
+    {
+      "id": "E3-09",
+      "type": "Consequence",
+      "level": "B2",
+      "prompt": "Why does lending money to Marta lower your score?",
+      "options": [
+        "Because the bank charges you a fee.",
+        "Because Aval punishes transfers to accounts “at risk”: helping her is treated as a bad association.",
+        "Because Marta will never pay you back.",
+        "Because lending money is illegal in 2032."
+      ],
+      "correct": 1,
+      "explanation": "The warning is explicit: transfers to at-risk accounts affect your score. In this system, generosity is a risk, and every kindness has a price.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "Transfers to at-risk accounts affect your score."
+        }
+      ]
+    },
+    {
+      "id": "E3-10",
+      "type": "Consequence",
+      "level": "B2",
+      "prompt": "What decides what happens at the signing?",
+      "options": [
+        "Only the choice you make today.",
+        "What you did during the whole week: the system reads your pattern, not your wishes.",
+        "Marta’s decision.",
+        "Luck."
+      ],
+      "correct": 1,
+      "explanation": "On day seven the system evaluates your behavior over the whole week. With a strong pattern of conformity it signs for you; with a weak one it denies you. The signing is a verdict, not a decision.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "Today the system doesn’t ask what you want. It reads what you did all week."
+        }
+      ]
+    },
+    {
+      "id": "E3-11",
+      "type": "Literal",
+      "level": "B1",
+      "prompt": "Who is missing from your life off the grid?",
+      "options": [
+        "Gloria.",
+        "Marta: she can’t afford to be free.",
+        "The advisor.",
+        "Nobody: Marta comes with you."
+      ],
+      "correct": 1,
+      "explanation": "You live with Gloria and people with low scores, but Marta doesn’t come. For her, leaving the system costs too much.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "Marta doesn’t come: she can’t afford to be free."
+        }
+      ]
+    },
+    {
+      "id": "E3-12",
+      "type": "Inference",
+      "level": "B2",
+      "prompt": "What does “choose each other or just rate each other well” suggest?",
+      "options": [
+        "That you and Marta love each other more than ever.",
+        "That you are no longer sure your relationship is love and not a good score.",
+        "That you are going to give each other a bad review.",
+        "That you are planning to move again."
+      ],
+      "correct": 1,
+      "explanation": "You got the apartment, but you no longer know if you are together because you love each other or because you are a good combination of numbers.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "You don’t know anymore if you choose each other or just rate each other well."
+        }
+      ]
+    },
+    {
+      "id": "E3-13",
+      "type": "Inference",
+      "level": "B2",
+      "prompt": "Who writes “I don’t know you,” and what is the system thanking you for?",
+      "options": [
+        "Gloria writes it; the system thanks you for visiting the bookstore.",
+        "Marta writes it; the system thanks you for your participation, which was reporting on her.",
+        "The advisor writes it; the system thanks you for your patience.",
+        "Your mother writes it; the system thanks you for your loyalty."
+      ],
+      "correct": 1,
+      "explanation": "Marta writes “I don’t know you” after discovering what your clicks did. The unknown number thanks you for “participating”: in this system, your participation was the damage.",
+      "fragments": [
+        {
+          "level": "B1",
+          "body": "“We have updated your reflection. Thank you for participating.”"
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "e3_agridulce",
+      "title": "Off the Grid",
+      "tone": "agridulce",
+      "summary": "You left the system and kept your name. Not everyone could afford to come."
+    },
+    {
+      "id": "e3_trampa",
+      "title": "The Apartment",
+      "tone": "trampa",
+      "summary": "You got everything you applied for. You stopped knowing what you wanted."
+    },
+    {
+      "id": "e3_negro",
+      "title": "4.9",
+      "tone": "negro",
+      "summary": "A system that rates you doesn’t make you better. It makes you readable."
+    }
+  ],
+  "glossary": [
+    {
+      "word": "applicant",
+      "forms": [
+        "applicants"
+      ],
+      "definition": "A person who asks officially for something, like an apartment or a job.",
+      "translation": "solicitante",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "quarantine",
+      "forms": [],
+      "definition": "Being kept apart from other people; here, losing access to services.",
+      "translation": "cuarentena",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "discontinued",
+      "forms": [],
+      "definition": "No longer made or offered.",
+      "translation": "descontinuado",
+      "cost": 3,
+      "level": "B2"
+    },
+    {
+      "word": "advisor",
+      "forms": [],
+      "definition": "A person whose job is to give advice.",
+      "translation": "asesor",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "exposure",
+      "forms": [],
+      "definition": "Being in contact with something that may harm you.",
+      "translation": "exposición",
+      "cost": 3,
+      "level": "B2"
+    },
+    {
+      "word": "portfolio",
+      "forms": [],
+      "definition": "A group of investments owned by a person or a company.",
+      "translation": "cartera de inversión",
+      "cost": 3,
+      "level": "B2"
+    },
+    {
+      "word": "off-grid",
+      "forms": [
+        "off the grid"
+      ],
+      "definition": "Not connected to the main system or network.",
+      "translation": "fuera de red",
+      "cost": 2,
+      "level": "B2"
+    },
+    {
+      "word": "lend",
+      "forms": [
+        "lends"
+      ],
+      "definition": "To give something to someone for a short time.",
+      "translation": "prestar",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "review",
+      "forms": [
+        "reviews"
+      ],
+      "definition": "An opinion about a place, product or service that you publish.",
+      "translation": "reseña",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "line",
+      "forms": [
+        "lines"
+      ],
+      "definition": "People waiting one behind the other.",
+      "translation": "fila",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "express lane",
+      "forms": [],
+      "definition": "A faster line for some customers.",
+      "translation": "fila rápida",
+      "cost": 2,
+      "level": "B2"
+    },
+    {
+      "word": "coin",
+      "forms": [
+        "coins"
+      ],
+      "definition": "A small round piece of metal money.",
+      "translation": "moneda",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "apologize",
+      "forms": [
+        "apologizes",
+        "apologizing"
+      ],
+      "definition": "To say that you are sorry.",
+      "translation": "disculparse",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "association",
+      "forms": [
+        "associations"
+      ],
+      "definition": "A connection between people or things.",
+      "translation": "asociación",
+      "cost": 2,
+      "level": "B2"
+    },
+    {
+      "word": "deposit",
+      "forms": [],
+      "definition": "Money you pay at the beginning when you rent a place.",
+      "translation": "fianza, depósito",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "loan",
+      "forms": [],
+      "definition": "Money that someone gives you and that you must pay back.",
+      "translation": "préstamo",
+      "cost": 1,
+      "level": "B1"
+    },
+    {
+      "word": "at risk",
+      "forms": [],
+      "definition": "In a situation where something bad may happen.",
+      "translation": "en riesgo",
+      "cost": 2,
+      "level": "B2"
+    },
+    {
+      "word": "coincidence",
+      "forms": [],
+      "definition": "When two things happen together by chance.",
+      "translation": "coincidencia",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "fee",
+      "forms": [],
+      "definition": "Money you pay for a service or as a penalty.",
+      "translation": "tarifa, multa",
+      "cost": 2,
+      "level": "B2"
+    },
+    {
+      "word": "signing",
+      "forms": [],
+      "definition": "The moment when people write their names on a contract.",
+      "translation": "firma",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "workshop",
+      "forms": [],
+      "definition": "A room where people make or repair things.",
+      "translation": "taller",
+      "cost": 2,
+      "level": "B1"
+    },
+    {
+      "word": "trending",
+      "forms": [],
+      "definition": "Moving in a particular direction, especially up.",
+      "translation": "en tendencia",
+      "cost": 3,
+      "level": "B2"
+    }
+  ],
+  "score": {
+    "label": "Meridiano balance (100 × your gain − 100 × Marta’s loss)",
+    "terms": [
+      {
+        "variable": "aval_score",
+        "weight": 100,
+        "reference": 4.5
+      },
+      {
+        "variable": "marta_score",
+        "weight": 100,
+        "reference": 4.4
+      }
+    ]
+  }
+}
