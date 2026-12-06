@@ -686,6 +686,7 @@ namespace StoryBranch
         void Update()
         {
             if (toastPanel.activeSelf && Time.unscaledTime > toastUntil) toastPanel.SetActive(false);
+            TickSceneAnimation();
 #if ENABLE_INPUT_SYSTEM
             if ((Keyboard.current?.vKey.wasPressedThisFrame ?? false) ||
                 (Gamepad.current?.rightShoulder.wasPressedThisFrame ?? false)) AdvanceSceneView();

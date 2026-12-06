@@ -103,11 +103,13 @@ namespace StoryBranch
             {
                 sceneImage.texture = sceneViews.TryGetValue("E3-03", out var cover) && cover.Length > 0
                     ? Resources.Load<Texture2D>(SceneResourcePath + cover[0].image) : null;
+                PrepareBackgroundAnimation(null);
                 nextSceneView.gameObject.SetActive(false);
                 return;
             }
 
             sceneImage.texture = Resources.Load<Texture2D>(SceneResourcePath + views[displayedView].image);
+            PrepareBackgroundAnimation(views[displayedView].image);
             nextSceneView.gameObject.SetActive(showControls && views.Length > 1);
             nextSceneView.GetComponentInChildren<TextMeshProUGUI>().text = $"View {displayedView + 1} / {views.Length}  ›";
         }
@@ -135,6 +137,7 @@ namespace StoryBranch
                 image.texture = texture;
                 image.gameObject.SetActive(texture != null);
                 if (texture == null) continue;
+                RegisterBlink(i, placement.sprite, texture);
 
                 // Positions refer to the complete PNG on the 1920 × 1080 background.
                 float halfWidth = texture.width * placement.scale / 3840f;
