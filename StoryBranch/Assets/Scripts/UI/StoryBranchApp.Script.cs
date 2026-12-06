@@ -24,6 +24,7 @@ namespace StoryBranch
                 scriptNode = e.CurrentNode.id;
                 scriptLevel = e.CurrentLevel;
                 scriptShown = 1;
+                showTranscript = false;
             }
             return lines;
         }
@@ -47,6 +48,7 @@ namespace StoryBranch
         void NextScriptLine()
         {
             scriptShown++;
+            showTranscript = false;
             RenderStory();
         }
 
@@ -56,17 +58,28 @@ namespace StoryBranch
             RenderStory();
         }
 
+        void ToggleTranscript()
+        {
+            showTranscript = !showTranscript;
+            bodyText.text = StoryBody();
+            Canvas.ForceUpdateCanvases();
+            bodyScroll.verticalNormalizedPosition = showTranscript ? 1f : 0f;
+            dialogueHistory.GetComponentInChildren<TMPro.TextMeshProUGUI>().text =
+                showTranscript ? "Hide history" : "History";
+        }
+
         /// <summary>Guion con formato: nombre de quien habla y líneas anteriores atenuadas.</summary>
         string ScriptTranscript()
         {
             var lines = CurrentScript();
             int count = Mathf.Min(ScriptVisibleCount, lines.Count);
             var sb = new StringBuilder();
-            for (int i = 0; i < count; i++)
+            int first = ScriptPending && !showTranscript ? Mathf.Max(0, count - 1) : 0;
+            for (int i = first; i < count; i++)
             {
                 var line = lines[i];
                 bool current = i == count - 1 && ScriptPending;
-                if (i > 0) sb.Append("\n\n");
+                if (i > first) sb.Append("\n\n");
                 if (!current && ScriptPending) sb.Append("<alpha=#A0>");
                 if (line.IsNarration) sb.Append($"<i>{line.text}</i>");
                 else sb.Append($"<color={Accent}><b>{line.speaker}</b></color>\n“{line.text}”");

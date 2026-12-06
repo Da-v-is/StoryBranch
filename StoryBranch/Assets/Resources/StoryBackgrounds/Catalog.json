@@ -421,13 +421,13 @@
           "title": "Apartment viewing",
           "characters": [
             {
-              "sprite": "agente_inmobiliaria_presenta",
+              "sprite": "agente_inmobiliaria_sonrisa_profesional",
               "centerX": 640,
               "top": 263,
               "scale": 0.977
             },
             {
-              "sprite": "marta_emocionada",
+              "sprite": "marta_ilusionada",
               "centerX": 1300,
               "top": 255,
               "scale": 0.907

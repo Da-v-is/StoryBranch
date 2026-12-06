@@ -86,21 +86,21 @@
             {
               "speaker": "Marta",
               "who": "marta",
-              "sprite": "marta_emocionada",
+              "sprite": "marta_ilusionada",
               "text": "Look at this light! Our table can go here, by the window.",
               "view": -1
             },
             {
               "speaker": "Agent",
               "who": "agente_inmobiliaria",
-              "sprite": "agente_inmobiliaria_presenta",
+              "sprite": "agente_inmobiliaria_sonrisa_profesional",
               "text": "It is a very popular apartment. Let me check your profiles first.",
               "view": -1
             },
             {
               "speaker": "",
               "who": "agente_inmobiliaria",
-              "sprite": "agente_inmobiliaria_tableta",
+              "sprite": "agente_inmobiliaria_sonrisa_profesional",
               "text": "The agent looks at her tablet and says it out loud, in front of Marta:",
               "view": -1
             },
@@ -121,21 +121,21 @@
             {
               "speaker": "Agent",
               "who": "agente_inmobiliaria",
-              "sprite": "agente_inmobiliaria_presenta",
+              "sprite": "agente_inmobiliaria_sonrisa_profesional",
               "text": "The signing is in seven days. If your score goes up, the apartment is yours.",
               "view": -1
             },
             {
               "speaker": "",
               "who": "marta",
-              "sprite": "marta_esperanza",
+              "sprite": "marta_ilusionada",
               "text": "Marta looks at you, full of hope.",
               "view": -1
             },
             {
               "speaker": "Marta",
               "who": "marta",
-              "sprite": "marta_esperanza",
+              "sprite": "marta_ilusionada",
               "text": "Seven days is enough. We can do it together, right?",
               "view": -1
             }
@@ -169,21 +169,21 @@
             {
               "speaker": "Marta",
               "who": "marta",
-              "sprite": "marta_emocionada",
+              "sprite": "marta_ilusionada",
               "text": "Can you imagine breakfast here? The table goes by the window, obviously.",
               "view": -1
             },
             {
               "speaker": "Agent",
               "who": "agente_inmobiliaria",
-              "sprite": "agente_inmobiliaria_presenta",
+              "sprite": "agente_inmobiliaria_sonrisa_profesional",
               "text": "It’s one of our most requested units. Let me just pull up your profiles before we go any further.",
               "view": -1
             },
             {
               "speaker": "",
               "who": "agente_inmobiliaria",
-              "sprite": "agente_inmobiliaria_tableta",
+              "sprite": "agente_inmobiliaria_sonrisa_profesional",
               "text": "She glances at her tablet and says it out loud, smiling, right in front of Marta:",
               "view": -1
             },
@@ -204,21 +204,21 @@
             {
               "speaker": "Agent",
               "who": "agente_inmobiliaria",
-              "sprite": "agente_inmobiliaria_presenta",
+              "sprite": "agente_inmobiliaria_sonrisa_profesional",
               "text": "Not if it goes up. The signing is in seven days; until then, the unit stays on hold for you.",
               "view": -1
             },
             {
               "speaker": "",
               "who": "marta",
-              "sprite": "marta_esperanza",
+              "sprite": "marta_ilusionada",
               "text": "Marta is already choosing where the table will go. Then she looks at you, full of hope.",
               "view": -1
             },
             {
               "speaker": "Marta",
               "who": "marta",
-              "sprite": "marta_esperanza",
+              "sprite": "marta_ilusionada",
               "text": "Seven days. We can do that, can’t we?",
               "view": -1
             }
@@ -1169,14 +1169,14 @@
             {
               "speaker": "",
               "who": "marta",
-              "sprite": "marta_esperanza",
+              "sprite": "marta_preocupada",
               "text": "She turns to you.",
               "view": -1
             },
             {
               "speaker": "Marta",
               "who": "marta",
-              "sprite": "marta_esperanza",
+              "sprite": "marta_preocupada",
               "text": "Can you lend me the money?",
               "view": -1
             },
@@ -1217,14 +1217,14 @@
             {
               "speaker": "",
               "who": "marta",
-              "sprite": "marta_esperanza",
+              "sprite": "marta_preocupada",
               "text": "She turns to you.",
               "view": -1
             },
             {
               "speaker": "Marta",
               "who": "marta",
-              "sprite": "marta_esperanza",
+              "sprite": "marta_preocupada",
               "text": "Can you lend me the money?",
               "view": -1
             },

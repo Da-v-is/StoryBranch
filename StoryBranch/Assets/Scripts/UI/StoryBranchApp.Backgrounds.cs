@@ -92,6 +92,7 @@ namespace StoryBranch
                 displayedNode = node;
                 displayedView = 0;
             }
+            characterLayer.gameObject.SetActive(true);
             RefreshSceneImage(showControls);
         }
 
