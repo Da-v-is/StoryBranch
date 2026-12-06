@@ -22,6 +22,7 @@ namespace StoryBranch
             public float top;
             public float scale;
             public float clipBottom;
+            public bool flipX;   // espejo horizontal: el personaje mira hacia el centro
         }
 
         [Serializable] sealed class SceneEntry
@@ -110,7 +111,7 @@ namespace StoryBranch
 
             sceneImage.texture = Resources.Load<Texture2D>(SceneResourcePath + views[displayedView].image);
             PrepareBackgroundAnimation(views[displayedView].image);
-            nextSceneView.gameObject.SetActive(showControls && views.Length > 1);
+            nextSceneView.gameObject.SetActive(showControls && views.Length > 1 && !ScriptedScene);
             nextSceneView.GetComponentInChildren<TextMeshProUGUI>().text = $"View {displayedView + 1} / {views.Length}  ›";
         }
 
@@ -135,6 +136,7 @@ namespace StoryBranch
                 var placement = characters[i];
                 var texture = Resources.Load<Texture2D>("StoryCharacters/" + placement.sprite);
                 image.texture = texture;
+                image.color = Color.white;
                 image.gameObject.SetActive(texture != null);
                 if (texture == null) continue;
                 RegisterBlink(i, placement.sprite, texture);
@@ -148,7 +150,9 @@ namespace StoryBranch
                 if (placement.clipBottom > 0)
                     bottom = Mathf.Clamp(1 - placement.clipBottom / 1080f, bottom, top);
                 float visibleHeight = (top - bottom) / height;
-                image.uvRect = new Rect(0, 1 - visibleHeight, 1, visibleHeight);
+                image.uvRect = placement.flipX
+                    ? new Rect(1, 1 - visibleHeight, -1, visibleHeight)
+                    : new Rect(0, 1 - visibleHeight, 1, visibleHeight);
                 Stretch(image.rectTransform, new Vector2(center - halfWidth, bottom),
                     new Vector2(center + halfWidth, top), Vector2.zero, Vector2.zero);
             }

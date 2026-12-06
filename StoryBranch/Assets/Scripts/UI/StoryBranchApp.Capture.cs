@@ -106,33 +106,30 @@ namespace StoryBranch
                 ApplyTextSize();
                 EnterStory();
                 yield return Shot(key + "_opening");
+                if (key == "e3")
+                {
+                    // Guion de E3-01 a mitad de la conversación: habla Marta y luego la agente.
+                    for (int step = 0; step < 3; step++) NextScriptLine();
+                    yield return Shot("e3_script_marta");
+                    for (int step = 0; step < 3; step++) NextScriptLine();
+                    yield return Shot("e3_script_agent");
+                }
+                ShowWholeScript();   // las escenas con guion se revisan con todas sus líneas a la vista
                 Require(!headerText.gameObject.activeSelf && !menuShade.activeSelf, "The story header must stay hidden.");
                 if (key == "e3")
                 {
                     Require(bodyText.rectTransform.rect.height > bodyViewport.rect.height, "Large text should scroll.");
                     bodyScroll.verticalNormalizedPosition = .45f;
-#if ENABLE_INPUT_SYSTEM
-                    yield return PadPress(GamepadButton.RightShoulder);
-#else
-                    AdvanceSceneView();
-#endif
-                    Require(displayedView == 1, "The second view should be selected.");
-                    Require(Mathf.Abs(bodyScroll.verticalNormalizedPosition - .45f) < .08f, "Changing the shot moved the reading position.");
-                    yield return Shot("e3_second_view");
-#if ENABLE_INPUT_SYSTEM
-                    yield return KeyPress(Key.V);
-#else
-                    AdvanceSceneView();
-#endif
-                    Require(displayedView == 2, "The third view should be selected.");
+                    // E3-01 tiene guion: el plano pasa solo de la estación al apartamento, sin botón.
+                    Require(displayedView == 1 && !nextSceneView.gameObject.activeSelf, "The script should end in the apartment, with no view button.");
                     Require(characterImages.Count == 2 && characterImages.TrueForAll(image =>
                         image.gameObject.activeSelf && image.texture != null), "Apartment characters missing.");
-                    yield return Shot("e3_third_view");
+                    yield return Shot("e3_apartment_view");
                     PauseMenu();
                     ShowEpisodeStatus();
                     PauseMenu();
                     ResumeFromMenu();
-                    Require(displayedView == 2 && Mathf.Abs(bodyScroll.verticalNormalizedPosition - .45f) < .08f,
+                    Require(displayedView == 1 && Mathf.Abs(bodyScroll.verticalNormalizedPosition - .45f) < .08f,
                         "Returning from episode status lost the shot or reading position.");
                     session.Data.options.textSize = 28;
                     ApplyTextSize();
@@ -142,13 +139,6 @@ namespace StoryBranch
                     Require(bodyText.text.Contains("We need 4.9 per applicant."), "Agent dialogue missing.");
                     buttonColumn.GetChild(0).GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
                     Require(e.State == StoryStateId.Question, "Continue did not open the apartment question.");
-                }
-
-                if (key == "e2")
-                {
-                    AdvanceSceneView();
-                    Require(displayedView == 1, "E2 second view unavailable.");
-                    yield return Shot("e2_second_view");
                 }
 
                 if (key == "e1")
@@ -286,6 +276,20 @@ namespace StoryBranch
                     }
                     else EnterStory();
                     toastPanel.SetActive(false);
+                    if (CurrentScript().Count > 0)
+                    {
+                        // Escena con guion: el plano y las expresiones los decide el guion, no el botón de vistas.
+                        ShowWholeScript();
+                        toastPanel.SetActive(false);
+                        Require(!nextSceneView.gameObject.activeSelf, "Scripted scenes must not show the view button: " + node.id);
+                        var finalCast = views[displayedView].characters ?? Array.Empty<SceneCharacter>();
+                        Require(characterImages.FindAll(image => image.gameObject.activeSelf).Count == finalCast.Length,
+                            "Unexpected cast size in " + node.id);
+                        Canvas.ForceUpdateCanvases();
+                        yield return Shot($"cast_{node.id}_script");
+                        castViews++;
+                        continue;
+                    }
                     for (int i = 0; i < views.Length; i++)
                     {
                         Require(displayedView == i, "View selection failed in " + node.id);

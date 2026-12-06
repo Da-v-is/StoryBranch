@@ -244,11 +244,16 @@ namespace StoryBranch
             {
                 case StoryStateId.Reading:
                 {
-                    var buttons = new List<(string, Action)>
-                    {
-                        (e.HasPendingQuestion ? "Continue to the question" : "Continue", e.Continue)
-                    };
+                    var buttons = ScriptPending
+                        ? new List<(string, Action)> { ("Next  ›", NextScriptLine), ("Skip dialogue", ShowWholeScript) }
+                        : new List<(string, Action)> { (e.HasPendingQuestion ? "Continue to the question" : "Continue", e.Continue) };
                     Render("", StoryBody(), buttons, PauseMenu, cinematic: true, sceneNode: e.CurrentNode.id);
+                    if (ScriptPending)
+                    {
+                        // La línea nueva queda a la vista, al final del guion.
+                        Canvas.ForceUpdateCanvases();
+                        bodyScroll.verticalNormalizedPosition = 0f;
+                    }
                     break;
                 }
 
@@ -290,6 +295,7 @@ namespace StoryBranch
                     RenderEnding();
                     break;
             }
+            ApplyScriptStaging();
         }
 
         string Header() => $"<b>{session.Engine.Episode.title}</b>";
@@ -300,6 +306,7 @@ namespace StoryBranch
             var e = session.Engine;
             string body = e.CurrentText;
             bool rereading = e.State == StoryStateId.Reading && e.HasPendingQuestion && e.AttemptsOnCurrentQuestion > 0;
+            if (!rereading && CurrentScript().Count > 0) body = ScriptTranscript();
             if (rereading)
             {
                 if (session.Comprehension.NeedsSupport)
